@@ -1,5 +1,7 @@
 # Live classroom setup
 
+The [production workspace](https://tanin-six.vercel.app/app) is already configured. Use [the demo](https://tanin-six.vercel.app/demo) for sample data. For a new classroom on the existing deployment, start with verified accounts and step 5. Do not repeat the schema installation. The steps below also document how to provision a new deployment.
+
 Use a new Supabase project for this prototype. Do not run the historical 0001/0002 migrations alongside this setup. They describe a separate normalized model and are not used by this adapter.
 
 1. Run [setup.sql](../supabase/live/setup.sql), then [002_invitations.sql](../supabase/live/002_invitations.sql) once each in the SQL editor. This assumes Supabase Auth, the standard database roles and the supabase_realtime publication.

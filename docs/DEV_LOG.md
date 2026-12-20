@@ -2,6 +2,8 @@
 
 ## 20 December 2026 · Supabase integration
 
+Production follow-up verified the three-session workflow on Vercel, including a BOPS answer based on a confirmed classroom exam. The deployment configuration targets the Mumbai region for database proximity. The route smoke script now checks the sign-in gate and unauthenticated API rejection when TANIN_LIVE=1.
+
 The Vercel Marketplace registration collided with an existing organization name. Codex used the authenticated Supabase CLI to create an independent Free organization and a Mumbai project. The two migrations in supabase/live were applied. Email confirmations are enabled and redirect to the production /app route. Only the production environment in Vercel received the database configuration, with the server credential stored as sensitive. The demo remains isolated.
 
 Three temporary verified accounts exercised the hosted Auth, database and Realtime services in separate browser contexts. The first run exposed a note synchronization problem. The editor now reads later revisions without resetting a draft, serializes queued saves and uses server timestamps. The server also records direct-message read times. The rerun passed, and temporary accounts and classroom data were removed. No model, voice feature or scheduler change was involved.

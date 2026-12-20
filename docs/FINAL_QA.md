@@ -2,6 +2,10 @@
 
 ## 20 December 2026 · Hosted backend
 
+Production verification on [TANIN](https://tanin-six.vercel.app/app) repeated the three-account flow against Vercel and Supabase. Teacher and student onboarding, classroom and team invitations, membership checks, chat without reloading, idea voting, editing an open shared note, applying a plan with a visible task owner, direct-message read state and sign-out passed. A student posted an exam, the teacher confirmed it, and BOPS answered a typed exam question with that confirmed date on the other student's desk. Temporary classroom and test-user counts returned to zero.
+
+Run the smoke script with BASE_URL set to the deployment and TANIN_LIVE=1. All 17 checks passed, including an unauthenticated POST returning 401. Local-only mode still uses 16 route checks. The deployed no-login demo passed the interactions suite.
+
 The following results supersede the earlier offline-only checks. A local production build connected to the hosted Mumbai backend passed three-account browser checks. The teacher issued classroom invitations to two verified test users. They completed onboarding, joined a team by invitation, shared chat, votes and notes, applied a workload plan and exchanged a private message with unread status. The receiving browser stayed open without manual reloads. The teacher could not open the team's private page or see the direct conversation. Sign-out succeeded. A separate anonymous read of the divisions table was denied.
 
 The test users were pre-confirmed through Auth administration. Delivery of confirmation emails to real inboxes was not tested. Provision teacher roles only after verifying the roster. Do not infer a role from the order of sign-up or a school name. This is a small-class prototype, not a completed institutional security review.
