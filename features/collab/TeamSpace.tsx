@@ -115,17 +115,40 @@ function NoteEditor({ ws, adapter, note, onError }: { ws: WorkspaceSnapshot; ada
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const latest = useRef({ title, body });
   latest.current = { title, body };
+  const savedAt = useRef(note.updatedAt);
+  const saving = useRef(false);
+  const queued = useRef(false);
+
+  // Follow edits arriving from teammates without replacing a local draft or rolling back a just-saved edit.
+  useEffect(() => {
+    if (state !== "saved" || Date.parse(note.updatedAt) <= Date.parse(savedAt.current)) return;
+    savedAt.current = note.updatedAt;
+    setTitle(note.title);
+    setBody(note.body);
+  }, [note.updatedAt, note.title, note.body, state]);
+
   const save = async () => {
+    if (saving.current) {
+      queued.current = true;
+      return;
+    }
     const { title: t, body: b } = latest.current;
     if (!t.trim()) return;
+    saving.current = true;
     setState("saving");
     const res = await adapter.update("teamNotes", note.id, { title: t.trim(), body: b, updatedById: ws.currentUserId, updatedAt: new Date().toISOString() });
+    saving.current = false;
     if (!res.ok) {
       onError(errorText(res.error));
       setState("dirty");
     } else {
+      savedAt.current = res.value.updatedAt;
       onError(null);
-      setState("saved");
+      if (latest.current.title === t && latest.current.body === b) setState("saved");
+    }
+    if (queued.current) {
+      queued.current = false;
+      void save();
     }
   };
   const schedule = () => {

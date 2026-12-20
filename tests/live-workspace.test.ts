@@ -101,6 +101,17 @@ describe("live classroom server transactions", () => {
     expect(await run(alice, "applyPlan", apply)).toMatchObject({ ok: true });
     expect(await run(alice, "applyPlan", apply)).toMatchObject({ error: { code: "STALE_REVISION" } });
     expect(view(bob).assignments).toHaveLength(1);
+    const note = {
+      id: "shared-note", teamId: team.id, title: "Poster", body: "First draft",
+      createdById: alice.user, updatedById: alice.user,
+      createdAt: now.toISOString(), updatedAt: "2099-01-01T00:00:00.000Z",
+    };
+    expect(await run(alice, "create", ["teamNotes", note])).toMatchObject({ ok: true });
+    expect(view(bob).teamNotes[0]?.updatedAt).toBe(now.toISOString());
+    expect(await run(bob, "update", ["teamNotes", note.id, { body: "Second draft", updatedById: bob.user }])).toMatchObject({ ok: true });
+    expect(view(alice).teamNotes[0]?.body).toBe("Second draft");
+    expect(Date.parse(view(alice).teamNotes[0]!.updatedAt)).toBeGreaterThan(+now);
+    expect(view(teacher).teamNotes).toHaveLength(0);
     expect(view(bob).notifications.some((n) => n.eventType === "plan_applied" && n.entityId === team.id)).toBe(true);
     expect(view(teacher).notifications.some((n) => n.eventType === "plan_applied")).toBe(false);
     expect(view(teacher).tasks).toHaveLength(0);
@@ -128,9 +139,11 @@ describe("live classroom server transactions", () => {
     expect(await run(alice, "create", ["messages", msg])).toMatchObject({ ok: true });
     expect(unreadDirectCount(view(bob))).toBe(1);
     expect(view(teacher).messages).toHaveLength(0);
+    expect(await run(bob, "update", ["directThreads", "dm", { readAt: { [alice.user]: now.toISOString() } }])).toMatchObject({ ok: false });
     expect(
-      await run(bob, "update", ["directThreads", "dm", { readAt: { [bob.user]: now.toISOString() } }]),
+      await run(bob, "update", ["directThreads", "dm", { readAt: { [bob.user]: "2099-01-01T00:00:00.000Z" } }]),
     ).toMatchObject({ ok: true });
+    expect(view(bob).directThreads[0]?.readAt[bob.user]).toBe(now.toISOString());
     expect(unreadDirectCount(view(bob))).toBe(0);
     expect(
       await run(alice, "updateSettings", [{ bopsSettings: { ...view(alice).bopsSettings, accessory: "glasses" } }]),

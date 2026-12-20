@@ -1,5 +1,11 @@
 # TANIN · Final QA and MG4 engineering review
 
+## 20 December 2026 · Hosted backend
+
+The following results supersede the earlier offline-only checks. A local production build connected to the hosted Mumbai backend passed three-account browser checks. The teacher issued classroom invitations to two verified test users. They completed onboarding, joined a team by invitation, shared chat, votes and notes, applied a workload plan and exchanged a private message with unread status. The receiving browser stayed open without manual reloads. The teacher could not open the team's private page or see the direct conversation. Sign-out succeeded. A separate anonymous read of the divisions table was denied.
+
+The test users were pre-confirmed through Auth administration. Delivery of confirmation emails to real inboxes was not tested. Provision teacher roles only after verifying the roster. Do not infer a role from the order of sign-up or a school name. This is a small-class prototype, not a completed institutional security review.
+
 ## 20 December 2026 · Public demo and classroom checks
 
 - The production build and type check passed, with 349 tests in 34 files. All 16 smoke routes and the flows and interactions suites passed against the public Vercel prototype in browser-only mode.

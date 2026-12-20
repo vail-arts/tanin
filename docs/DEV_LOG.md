@@ -1,5 +1,11 @@
 # AI & development log — TANIN by TANENT
 
+## 20 December 2026 · Supabase integration
+
+The Vercel Marketplace registration collided with an existing organization name. Codex used the authenticated Supabase CLI to create an independent Free organization and a Mumbai project. The two migrations in supabase/live were applied. Email confirmations are enabled and redirect to the production /app route. Only the production environment in Vercel received the database configuration, with the server credential stored as sensitive. The demo remains isolated.
+
+Three temporary verified accounts exercised the hosted Auth, database and Realtime services in separate browser contexts. The first run exposed a note synchronization problem. The editor now reads later revisions without resetting a draft, serializes queued saves and uses server timestamps. The server also records direct-message read times. The rerun passed, and temporary accounts and classroom data were removed. No model, voice feature or scheduler change was involved.
+
 ## 20 December 2026 · Public prototype and integration checks
 
 Codex linked the GitHub repository to Vercel and deployed the [judge demo](https://tanin-six.vercel.app/demo). The public release uses browser storage while hosted Supabase access is pending. No runtime AI was added.

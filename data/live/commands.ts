@@ -61,6 +61,18 @@ export async function execute(doc: Division, seat: Seat, operation: string, args
       )
         return { result: denied };
       if (collection === "messages" && method === "create") value.createdAt = now.toISOString();
+      if (collection === "teamNotes") {
+        const previous = method === "update" ? ws.teamNotes.find(n => n.id === args[1]) : undefined;
+        if (method === "create") value.createdAt = now.toISOString();
+        value.updatedAt = new Date(Math.max(now.getTime(), previous ? Date.parse(previous.updatedAt) + 1 : 0)).toISOString();
+      }
+      if (collection === "directThreads" && method === "update" && value.readAt) {
+        const thread = ws.directThreads.find(t => t.id === args[1]);
+        if (!thread?.memberIds.includes(seat.user)) return {result: denied};
+        const read = record.parse(value.readAt);
+        if (Object.keys(read).some(id => id !== seat.user && read[id] !== thread.readAt[id])) return {result: denied};
+        value.readAt = { ...thread.readAt, [seat.user]: now.toISOString() };
+      }
       if (collection === "exams" && (value.sourceAnnouncementId || String(value.id).startsWith("class-exam.")))
         return { result: denied };
       if (collection === "commitments" && value.sourceAnnouncementId) return { result: denied };
