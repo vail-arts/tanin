@@ -4,6 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { AppMode, WorkspaceSnapshot } from "@/core/domain/types";
 import { routeFor } from "@/core/routes";
+import { createPortal } from "react-dom";
+import { buttonClass } from "./ui";
 import { Icon } from "./Icon";
 
 /**
@@ -110,9 +112,9 @@ export function QuickJump({ ws, mode }: { ws: WorkspaceSnapshot | null; mode: Ap
       </button>
 
       {offer && tour === null ? (
-        <span className="tn-fade-up hidden items-center rounded-full border border-dashed border-ink xl:inline-flex">
-          <button type="button" className="min-h-9 rounded-l-full pl-3.5 pr-2 text-[13px] font-medium" onClick={startTour}>New here? Take the tour</button>
-          <button type="button" aria-label="Hide the tour offer" className="grid size-9 place-items-center rounded-r-full text-muted hover:text-ink" onClick={endTour}><Icon name="close" className="size-3.5" /></button>
+        <span className="tn-fade-up hidden items-center rounded-xl border border-line bg-surface text-ink transition-[border-color,box-shadow] hover:border-ink hover:shadow-hard focus-within:border-ink xl:inline-flex">
+          <button type="button" className="min-h-10 rounded-l-xl px-3 text-sm font-medium transition-colors hover:bg-ink hover:text-surface" onClick={startTour}>New here? Take the tour</button>
+          <button type="button" aria-label="Hide the tour offer" className="grid size-10 place-items-center rounded-r-xl border-l border-line text-muted transition-colors hover:bg-ink hover:text-surface" onClick={endTour}><Icon name="close" className="size-3.5" /></button>
         </span>
       ) : null}
 
@@ -154,23 +156,25 @@ export function QuickJump({ ws, mode }: { ws: WorkspaceSnapshot | null; mode: Ap
         </div>
       </dialog>
 
-      {step ? (
-        <div role="dialog" aria-label={`Tour: ${step.title}`} key={tour} className="tn-bubble fixed bottom-24 left-1/2 z-30 w-[min(26rem,92vw)] -translate-x-1/2 rounded-[22px] border border-ink bg-surface p-4 shadow-hard-lg md:bottom-6" style={{ ["--ox" as string]: "50%", ["--oy" as string]: "100%" }}>
+      {/* The blurred sticky header would otherwise position this fixed card relative to itself. */}
+      {step ? createPortal(
+        <div role="dialog" aria-label={`Tour: ${step.title}`} key={tour} className="tn-bubble fixed bottom-24 left-1/2 z-50 max-h-[calc(100dvh-7rem)] w-[min(26rem,92vw)] -translate-x-1/2 overflow-y-auto rounded-[22px] border border-ink bg-surface p-4 text-ink shadow-hard-lg md:bottom-6 md:max-h-[calc(100dvh-3rem)]" style={{ ["--ox" as string]: "50%", ["--oy" as string]: "100%" }}>
           <p className="font-mono text-xs text-muted">{tour! + 1} of {TOUR.length}</p>
           <h2 className="mt-1 text-base font-semibold">{step.title}</h2>
           <p className="mt-1 text-sm text-muted">{step.body}</p>
-          <div className="mt-3 flex items-center justify-between">
-            <button type="button" className="text-sm text-muted underline underline-offset-4 hover:text-ink" onClick={endTour}>End tour</button>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+            <button type="button" className={buttonClass("quiet", "sm")} onClick={endTour}>End tour</button>
             <div className="flex gap-2">
-              {tour! > 0 ? <button type="button" className="min-h-9 rounded-full border border-line px-3.5 text-[13px] hover:border-ink" onClick={() => (setTour(tour! - 1), router.push(routeFor(mode, TOUR[tour! - 1]!.section)))}>Back</button> : null}
+              {tour! > 0 ? <button type="button" className={buttonClass("secondary", "sm")} onClick={() => (setTour(tour! - 1), router.push(routeFor(mode, TOUR[tour! - 1]!.section)))}>Back</button> : null}
               {tour! < TOUR.length - 1 ? (
-                <button type="button" className="min-h-9 rounded-full bg-ink px-3.5 text-[13px] font-medium text-surface active:scale-95" onClick={() => (setTour(tour! + 1), router.push(routeFor(mode, TOUR[tour! + 1]!.section)))}>Next</button>
+                <button type="button" className={buttonClass("primary", "sm")} onClick={() => (setTour(tour! + 1), router.push(routeFor(mode, TOUR[tour! + 1]!.section)))}>Next</button>
               ) : (
-                <button type="button" className="min-h-9 rounded-full bg-ink px-3.5 text-[13px] font-medium text-surface active:scale-95" onClick={endTour}>Done</button>
+                <button type="button" className={buttonClass("primary", "sm")} onClick={endTour}>Done</button>
               )}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body,
       ) : null}
     </>
   );

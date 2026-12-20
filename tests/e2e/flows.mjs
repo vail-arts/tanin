@@ -22,6 +22,48 @@ const section = async (name, fn) => {
   }
 };
 
+await section("Workspace tour", async () => {
+  const page = await browser.newPage({ viewport: { width: 1600, height: 800 } });
+  watch(page);
+  await page.goto(BASE + "/demo");
+  const offer = page.getByRole("button", { name: "New here? Take the tour" });
+  await offer.waitFor();
+  const background = () => offer.evaluate(el => getComputedStyle(el).backgroundColor);
+  const before = await background();
+  await offer.hover();
+  await page.waitForTimeout(240);
+  check("Tour offer highlights on hover", before !== await background());
+  await offer.click();
+  const card = page.locator('[role="dialog"][aria-label^="Tour:"]');
+  const action = name => card.getByRole("button", { name, exact: true }).click();
+  const inside = async step => {
+    await card.getByText(step + " of 6").waitFor({timeout: 4500});
+    await card.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
+    check("Tour step " + step + " fits viewport", await card.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth;
+    }));
+  };
+  await inside(1);
+  await action("Next");
+  await inside(2);
+  await action("Back");
+  await inside(1);
+  for (let step = 2; step <= 6; step++) {
+    await action("Next");
+    await inside(step);
+  }
+  await action("Done");
+  check("Done closes the tour", await card.count() === 0);
+  await page.keyboard.press("Control+k");
+  await page.getByRole("button", {name:"Take the tour", exact:true}).click();
+  await page.setViewportSize({width:360,height:540});
+  await inside(1);
+  await action("End tour");
+  check("End tour closes the narrow card", await card.count() === 0);
+  await page.close();
+});
+
 await section("Mobile landing without WebGL", async () => {
   const page = await browser.newPage({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
   watch(page);

@@ -110,6 +110,17 @@ dialog::backdrop {
   line-height: 28px;
 }
 
+/* Give plain controls a hover cue without overriding custom hover or drag styles. */
+@layer base {
+  :where(button:enabled) { cursor: pointer; }
+  @media (hover: hover) {
+    :where(button:enabled:hover:not(:focus-visible):not([class*="hover:"]):not(.tn-bops):not([aria-pressed="true"])) {
+      outline: 1px solid color-mix(in srgb, var(--tn-text) 45%, transparent);
+      outline-offset: -1px;
+    }
+  }
+}
+
 /* Hand-drawn marks: stroke draws in once. Static when motion is reduced. */
 .tn-sketch path {
   stroke-dasharray: var(--len, 400);

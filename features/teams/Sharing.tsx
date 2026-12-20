@@ -52,7 +52,7 @@ export function Sharing({ ws }: { ws: WorkspaceSnapshot }) {
       <Field label="Invite code">{id => <TextInput id={id} autoComplete="off" value={code} disabled={busy} required maxLength={110}
         onChange={e => { setCode(e.target.value.trim()); setTeam(undefined); setError(""); }} />}</Field>
       {team && <p className="w-full"><strong>{team.name}</strong> · Due {formatDateTime(team.dueAt, ws.timeZone)}. {sharingInfo}</p>}
-      <button className={buttonClass("primary","sm")} disabled={busy}>{team ? "Accept and join" : "Check invite"}</button>
+      <button type="submit" className={buttonClass("primary","sm")} disabled={busy}>{team ? "Accept and join" : "Check invite"}</button>
     </form>
     {error && <Notice tone="risk">{error}</Notice>}
   </section>;
