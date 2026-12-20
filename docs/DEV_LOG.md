@@ -1,3 +1,11 @@
+## 20 December 2026 ? Opening animation performance
+
+Smit reported stutter during the intro. Codex helped profile the production build in headless Edge, replace the individual animated grid elements with a single small canvas, and reuse that renderer for theme changes. The diagonal pattern and three-step reveal remain. The landing background now caps the WebGL buffer at 400,000 pixels, or 180,000 on devices reporting four or fewer logical cores. Only the decorative mesh is resampled. Text and controls remain at native resolution.
+
+In local runs at 390?844, 1920?1080 and 2560?1440, elapsed time from starting the Get started interaction until the form entered the DOM went from about 1.03 s to 0.72?0.75 s. The shorter animation accounts for much of this difference. At 2560?1440 and 2? density the background buffer decreased from 3072?1728 to 843?474 and the transition used one canvas in place of 1,196 animated elements. These measurements depend on the browser and hardware.
+
+The production build, 351 unit tests, 17 route checks and browser flows passed. Browser checks covered the diagonal reveal, animation cleanup, the no-canvas fallback, a mid-transition change to reduced motion, and switching themes.
+
 ## 20 December 2026 ? Account-free prototype
 
 The team requested direct access without a login session. Codex helped remove the sign-in gate, reconnect local onboarding and add optional shared projects. Personal desks and judge fixtures use separate browser records. The public app does not use the former classroom enrollment flow. BOPS and the workload engine are unchanged.

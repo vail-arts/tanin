@@ -8,6 +8,11 @@ assignment. Planning is done by a deterministic algorithm (`core/workload`), not
 
 [Test evidence](docs/FINAL_QA.md) · [Development log](docs/DEV_LOG.md) · [Live setup](docs/LIVE.md)
 
+## Contributors
+
+- Gehan ? backend and integration
+- Smit ([@smithansoti6-ops](https://github.com/smithansoti6-ops)) ? frontend and UI/UX
+
 ## Run it
 
 Requires Node.js 22 or newer. One lockfile (`package-lock.json`).

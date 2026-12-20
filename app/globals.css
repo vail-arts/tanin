@@ -223,14 +223,15 @@ dialog::backdrop {
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
 }
 
-/* Onboarding pixel wipe */
-.tn-pixel-cell {
-  opacity: 0;
-  transform: scale(0.6);
-  animation: tn-pixel-in 160ms steps(3, end) forwards;
-}
-@keyframes tn-pixel-in {
-  to { opacity: 1; transform: scale(1.02); }
+/* Scale the small wipe bitmap without blurring its square edges. */
+.tn-intro-wipe,
+.tn-wipe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  image-rendering: pixelated;
 }
 
 /* Light paper with a faint dot grid (onboarding). */
@@ -240,22 +241,7 @@ dialog::backdrop {
 }
 
 /* Theme switch: pixel wipe in the next theme's canvas colour (features/workspace/themeWipe.ts). */
-.tn-wipe {
-  position: fixed;
-  inset: 0;
-  z-index: 2147483000;
-  display: grid;
-  pointer-events: none;
-}
-.tn-wipe-cell {
-  background: var(--tn-canvas);
-  opacity: 0;
-  transform: scale(0.5);
-  animation: tn-wipe-in 90ms steps(3, end) forwards;
-}
-@keyframes tn-wipe-in {
-  to { opacity: 1; transform: scale(1.04); }
-}
+.tn-wipe { z-index: 2147483000; }
 .tn-wipe-out {
   animation: tn-wipe-out 160ms steps(4, end) forwards;
 }

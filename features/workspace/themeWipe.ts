@@ -1,11 +1,13 @@
-import { THEME_WIPE_TOTAL_MS, wipeCellSize, wipeDelays } from "@/core/themeWipe";
+import { THEME_WIPE_TOTAL_MS, THEME_WIPE_CELL_MS, THEME_WIPE_SPREAD_MS } from "@/core/themeWipe";
+import { paintPixelWipe } from "@/features/ui/pixelWipe";
 import type { ResolvedTheme } from "@/core/theme";
 
-let active: { overlay: HTMLElement; timers: number[]; swap: () => void } | null = null;
+let active: { overlay: HTMLElement; stop: () => void; timers: number[]; swap: () => void } | null = null;
 
 function finishActive() {
   if (!active) return;
   active.timers.forEach((t) => window.clearTimeout(t));
+  active.stop();
   active.swap();
   active.overlay.remove();
   active = null;
@@ -22,24 +24,18 @@ export function pixelThemeSwap(next: ResolvedTheme, swap: () => void): void {
     swap();
     return;
   }
-  const size = wipeCellSize(window.innerWidth);
-  const cols = Math.ceil(window.innerWidth / size);
-  const rows = Math.ceil(window.innerHeight / size);
-  const overlay = document.createElement("div");
+  const overlay = document.createElement("canvas");
   overlay.className = "tn-wipe";
   overlay.setAttribute("aria-hidden", "true");
   overlay.setAttribute("data-theme", next);
-  overlay.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-  overlay.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
-  const frag = document.createDocumentFragment();
-  for (const d of wipeDelays(cols, rows)) {
-    const cell = document.createElement("span");
-    cell.className = "tn-wipe-cell";
-    cell.style.animationDelay = `${d}ms`;
-    frag.appendChild(cell);
-  }
-  overlay.appendChild(frag);
   document.body.appendChild(overlay);
+  const color = getComputedStyle(overlay).getPropertyValue("--tn-canvas").trim();
+  const stop = paintPixelWipe(overlay, color, THEME_WIPE_SPREAD_MS, THEME_WIPE_CELL_MS);
+  if (!stop) {
+    overlay.remove();
+    swap();
+    return;
+  }
 
   let swapped = false;
   const doSwap = () => {
@@ -47,9 +43,10 @@ export function pixelThemeSwap(next: ResolvedTheme, swap: () => void): void {
     swapped = true;
     swap();
   };
-  const current = { overlay, timers: [] as number[], swap: doSwap };
+  const current = { overlay, stop, timers: [] as number[], swap: doSwap };
   current.timers.push(
     window.setTimeout(() => {
+      stop();
       doSwap();
       overlay.classList.add("tn-wipe-out");
     }, THEME_WIPE_TOTAL_MS),

@@ -142,10 +142,19 @@ await section("Pixel transition", async () => {
   const page = await ctx.newPage();
   watch(page);
   await page.goto(BASE + "/onboarding");
-  let cells = 0;
-  for (let i = 0; i < 20 && cells === 0; i++) (cells = await page.locator(".tn-pixel-cell").count()) || (await page.waitForTimeout(50));
-  check("Pixel transition draws a responsive grid", cells > 100, `${cells} cells`);
+  const canvas = page.locator("canvas.tn-intro-wipe");
+  await canvas.waitFor();
+  const active = await page.waitForFunction(() => {
+    const el = document.querySelector("canvas.tn-intro-wipe");
+    if (!el || el.width > 640 || el.height > 640) return false;
+    const ctx = el.getContext("2d");
+    const covered = ctx.getImageData(8, 8, 1, 1).data[3];
+    const pending = ctx.getImageData(el.width - 8, el.height - 8, 1, 1).data[3];
+    return covered > 0 && pending === 0;
+  }, null, { timeout: 2000 });
+  check("Pixel transition draws the diagonal wipe on one bounded canvas", await active.jsonValue() && await canvas.count() === 1);
   check("Form appears after the transition", await visible(page.getByLabel("What should we call you?"), 4000));
+  check("Transition canvas is released after onboarding opens", await canvas.count() === 0);
   await ctx.close();
 });
 

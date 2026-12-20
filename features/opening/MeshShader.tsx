@@ -74,12 +74,15 @@ export default function MeshShader({ className = "" }: { className?: string }) {
     const uT = gl.getUniformLocation(prog, "t");
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // Low-end devices: fewer cores means a smaller render target.
-    const quality = (navigator.hardwareConcurrency ?? 4) <= 4 ? 0.45 : 0.6;
+    // Bound the cost of the five noise passes independently of display density.
+    const lowPower = (navigator.hardwareConcurrency ?? 4) <= 4;
+    const budget = lowPower ? 180_000 : 400_000;
     const resize = () => {
-      const scale = Math.min(window.devicePixelRatio || 1, 2) * quality;
-      const w = Math.max(1, Math.round(canvas.clientWidth * scale));
-      const h = Math.max(1, Math.round(canvas.clientHeight * scale));
+      const width = Math.max(1, canvas.clientWidth);
+      const height = Math.max(1, canvas.clientHeight);
+      const scale = Math.min(lowPower ? 0.55 : 0.8, Math.sqrt(budget / (width * height)));
+      const w = Math.max(1, Math.floor(width * scale));
+      const h = Math.max(1, Math.floor(height * scale));
       if (canvas.width !== w || canvas.height !== h) {
         canvas.width = w;
         canvas.height = h;
@@ -87,46 +90,60 @@ export default function MeshShader({ className = "" }: { className?: string }) {
       }
     };
     const draw = (seconds: number) => {
-      resize();
       gl.uniform2f(uR, canvas.width, canvas.height);
       gl.uniform1f(uT, seconds);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
 
     let raf = 0;
-    let visible = true;
-    let last = 0;
+    let visible = false;
+    let nextDraw = 0;
+    const interval = 1000 / 30;
     const start = performance.now();
     const loop = (now: number) => {
       raf = 0;
       if (!visible || document.hidden || reduce.matches) return;
-      if (now - last >= 33) {
-        last = now;
+      if (now >= nextDraw - 0.5) {
+        nextDraw = (now - nextDraw >= interval ? now : nextDraw) + interval;
         draw((now - start) / 1000 + 12);
       }
       raf = requestAnimationFrame(loop);
     };
     const kick = () => {
-      if (reduce.matches) return draw(18); // one still frame
-      if (!raf && visible && !document.hidden) raf = requestAnimationFrame(loop);
+      if (!visible || document.hidden || reduce.matches) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+        if (visible && !document.hidden && reduce.matches) draw(18);
+        return;
+      }
+      if (!raf) raf = requestAnimationFrame(loop);
     };
     const io = new IntersectionObserver(([e]) => {
       visible = e?.isIntersecting ?? true;
       kick();
     });
     io.observe(canvas);
-    const onResize = () => (reduce.matches ? draw(18) : undefined);
-    window.addEventListener("resize", onResize);
+    // Avoid a synchronous layout read for every frame.
+    const ro = new ResizeObserver(() => {
+      resize();
+      kick();
+    });
+    ro.observe(canvas);
+    resize();
     document.addEventListener("visibilitychange", kick);
     reduce.addEventListener("change", kick);
     kick();
     return () => {
       cancelAnimationFrame(raf);
       io.disconnect();
-      window.removeEventListener("resize", onResize);
+      ro.disconnect();
       document.removeEventListener("visibilitychange", kick);
       reduce.removeEventListener("change", kick);
-      gl.getExtension("WEBGL_lose_context")?.loseContext();
+      gl.deleteBuffer(buf);
+      gl.deleteProgram(prog);
+      gl.deleteShader(vs);
+      gl.deleteShader(fs);
+      if (!canvas.isConnected) gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, []);
 
