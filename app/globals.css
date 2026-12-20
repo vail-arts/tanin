@@ -210,6 +210,22 @@ dialog::backdrop {
   .tn-coverflow-item { transition: none; }
 }
 
+/* A frame of the same TANIN mesh is available even before JS or without WebGL. */
+.tn-mesh-live:not([data-ready]) { visibility: hidden; }
+.tn-mesh-live[data-ready] + .tn-mesh-backup { display: none; }
+.tn-mesh-backup {
+  position: absolute;
+  inset: -5%;
+  background: #000 url("/tanin-mesh.webp") center / cover no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tn-mesh-backup { animation: tn-mesh-drift 16s ease-in-out infinite alternate; }
+}
+@keyframes tn-mesh-drift {
+  from { transform: translate(-3%, -2%); }
+  to { transform: translate(3%, 2%) scale(1.07); }
+}
+
 /* Opening screen: faint dot grid with a few faded, disconnected guide lines. */
 .tn-opening-grid {
   background-image:
@@ -221,6 +237,13 @@ dialog::backdrop {
   background-position: 0 0, 0 22%, 0 81%, 88% 0;
   background-repeat: repeat, no-repeat, no-repeat, no-repeat;
   mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
+}
+
+@media (max-width: 640px) {
+  .tn-opening-grid {
+    background-size: 20px 20px, 100% 1px, 100% 1px, 1px 100%;
+    mask-image: radial-gradient(ellipse at center, black 50%, transparent 95%);
+  }
 }
 
 /* Scale the small wipe bitmap without blurring its square edges. */

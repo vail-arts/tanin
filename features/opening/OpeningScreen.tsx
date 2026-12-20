@@ -1,15 +1,12 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import MeshShader from "./MeshShader";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { LOCAL_STORAGE_KEY } from "@/data/local/seed";
 import { SketchArrow } from "@/features/ui/sketch";
 import { TanentSpark } from "@/features/brand/marks";
 import { Wordmark } from "@/features/workspace/ui";
-
-// The shader is decorative: it loads after the page is interactive and never blocks the first paint.
-const MeshShader = dynamic(() => import("./MeshShader"), { ssr: false, loading: () => null });
 
 export function OpeningScreen() {
   const [returning, setReturning] = useState(false);
@@ -24,7 +21,8 @@ export function OpeningScreen() {
   return (
     <div className="relative isolate flex min-h-dvh flex-col overflow-hidden bg-black text-[#f2f2f2]" style={{ colorScheme: "dark" }}>
       <div className="absolute inset-0 -z-10" aria-hidden="true">
-        <MeshShader />
+        <MeshShader className="absolute inset-0" />
+        <div className="tn-mesh-backup" />
       </div>
       {/* Faint dot grid with a few broken guide lines, the same paper language as the workspace. */}
       <div className="tn-opening-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />

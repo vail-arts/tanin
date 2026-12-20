@@ -22,6 +22,31 @@ const section = async (name, fn) => {
   }
 };
 
+await section("Mobile landing without WebGL", async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 }, isMobile: true, hasTouch: true, reducedMotion: "no-preference" });
+  watch(page);
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      return type.includes("webgl") ? null : getContext.call(this, type, ...args);
+    };
+  });
+  await page.goto(BASE + "/");
+  const mesh = page.locator(".tn-mesh-backup");
+  await mesh.waitFor();
+  check("Fallback mesh loads and moves", await mesh.evaluate(async el => {
+    const image = new Image();
+    image.src = getComputedStyle(el).backgroundImage.slice(5, -2);
+    await image.decode();
+    return image.naturalWidth > 0 && el.getAnimations().some(a => a.playState === "running");
+  }));
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  check("Reduced motion keeps a still mesh", await mesh.isVisible() && await mesh.evaluate(el => !el.getAnimations().length));
+  await page.getByRole("link", { name: "Get started" }).tap();
+  check("Mobile setup opens without WebGL", await visible(page.getByLabel("What should we call you?")));
+  await page.close();
+});
+
 // ---------------------------------------------------------------- onboarding, BOPS intro, local workspace
 await section("Onboarding", async () => {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 }, timezoneId: "Asia/Kolkata", reducedMotion: "reduce" });

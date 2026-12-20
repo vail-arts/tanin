@@ -12,7 +12,7 @@ import { useEffect, useRef } from "react";
  * CSS background shows instead.
  */
 const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`;
-const FRAG = `precision mediump float;
+const FRAG = `precision highp float;
 uniform vec2 r;uniform float t;
 float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*(3.-2.*f);
@@ -25,9 +25,9 @@ vec2 q=vec2(fbm(uv*1.3+tt),fbm(uv*1.3-tt+3.1));
 vec2 w=vec2(fbm(uv*1.15+2.*q+vec2(1.7,9.2)+tt*1.4),fbm(uv*1.15+2.*q+vec2(8.3,2.8)-tt));
 float f=fbm(uv*1.05+2.3*w);
 float bands=abs(fract(f*8.)-.5);
-float line=smoothstep(.05,0.,bands);
+float line=1.-smoothstep(0.,.05,bands);
 float v=pow(f,2.4)*.5+line*f*.28;
-v*=smoothstep(1.35,.15,length(uv*vec2(.85,1.)));
+v*=1.-smoothstep(.15,1.35,length(uv*vec2(.85,1.)));
 v+=(h(gl_FragCoord.xy+fract(t))-.5)*.03;
 gl_FragColor=vec4(vec3(v*.92,v*.94,v),1.);
 }`;
@@ -38,13 +38,16 @@ export default function MeshShader({ className = "" }: { className?: string }) {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
+    // Start on the server-rendered mesh until the first successful draw.
+    delete canvas.dataset.ready;
     const gl = canvas.getContext("webgl", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: false });
-    if (!gl) {
+    if (!gl || !gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT)?.precision) {
       canvas.style.display = "none";
       return;
     }
     const compile = (type: number, src: string) => {
-      const s = gl.createShader(type)!;
+      const s = gl.createShader(type);
+      if (!s) return null;
       gl.shaderSource(s, src);
       gl.compileShader(s);
       return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null;
@@ -65,6 +68,7 @@ export default function MeshShader({ className = "" }: { className?: string }) {
     }
     gl.useProgram(prog);
     const buf = gl.createBuffer();
+    if (!buf) return;
     gl.bindBuffer(gl.ARRAY_BUFFER, buf);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     const loc = gl.getAttribLocation(prog, "p");
@@ -89,10 +93,13 @@ export default function MeshShader({ className = "" }: { className?: string }) {
         gl.viewport(0, 0, w, h);
       }
     };
+    const fallback = () => { delete canvas.dataset.ready; };
+    canvas.addEventListener("webglcontextlost", fallback);
     const draw = (seconds: number) => {
       gl.uniform2f(uR, canvas.width, canvas.height);
       gl.uniform1f(uT, seconds);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!canvas.dataset.ready && !gl.isContextLost()) canvas.dataset.ready = "true";
     };
 
     let raf = 0;
@@ -139,6 +146,7 @@ export default function MeshShader({ className = "" }: { className?: string }) {
       ro.disconnect();
       document.removeEventListener("visibilitychange", kick);
       reduce.removeEventListener("change", kick);
+      canvas.removeEventListener("webglcontextlost", fallback);
       gl.deleteBuffer(buf);
       gl.deleteProgram(prog);
       gl.deleteShader(vs);
@@ -147,5 +155,5 @@ export default function MeshShader({ className = "" }: { className?: string }) {
     };
   }, []);
 
-  return <canvas ref={ref} aria-hidden="true" className={`block h-full w-full ${className}`} />;
+  return <canvas ref={ref} aria-hidden="true" className={`tn-mesh-live block h-full w-full ${className}`} />;
 }
