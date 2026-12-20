@@ -95,13 +95,17 @@ function syncExams(ws: WS): WS {
   return { ...ws, exams };
 }
 
-export function acting(doc: Division, seat: Seat): WS {
-  const { user, division, role } = seat;
+export type Member = Seat | { user: string; team: string };
+
+export function acting(doc: Division, seat: Member): WS {
+  const { user } = seat;
   const ws = doc.workspace;
   const profile = ws.profiles.find((p) => p.id === user);
   if (
     !profile ||
-    !ws.classroomMembers.some((m) => m.classroomId === division && m.profileId === user && m.role === role)
+    !("team" in seat
+      ? ws.teamMembers.some(m => m.teamId === seat.team && m.profileId === user)
+      : ws.classroomMembers.some(m => m.classroomId === seat.division && m.profileId === user && m.role === seat.role))
   )
     throw Error("Invalid membership");
   return { ...ws, ...doc.settings[user], currentUserId: user, timeZone: profile.timezone };

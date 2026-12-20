@@ -1,24 +1,23 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { Access } from "./sharing";
 import type { AdapterResponse, WorkspaceAdapter, WorkspaceChange } from "../adapter";
 import type { CollectionKey, CollectionRecord } from "@/core/domain/types";
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-export const LIVE_MODE_CONFIGURED = Boolean(url || key);
+export const LIVE_MODE_CONFIGURED = Boolean(url && key);
 let client: SupabaseClient | undefined;
-export function browserDb() {
+function browserDb() {
   if (!url || !key) throw Error("Missing public Supabase configuration.");
-  return client ??= createClient(url, key);
+  return client ??= createClient(url, key, {auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});
 }
 
-export async function requestLive<T>(actor: string, op: string, args: unknown[] = []): AdapterResponse<T> {
+export async function requestLive<T>(actor: Access | undefined, op: string, args: unknown[] = []): AdapterResponse<T> {
   if (!LIVE_MODE_CONFIGURED) return {ok:false,error:{code:"LIVE_UNAVAILABLE",message:"Live mode is not configured."}};
   try {
-    const {data:{session}} = await browserDb().auth.getSession();
-    if (!session || session.user.id !== actor) return {ok:false,error:{code:"FORBIDDEN",message:"Sign in again."}};
-    const response = await fetch("/api/workspace",{
-      method:"POST", headers:{Authorization:"Bearer "+session.access_token,"Content-Type":"application/json"},
-      body:JSON.stringify({actor,op,args}), signal:AbortSignal.timeout(20000),
+    const response = await fetch("/api/share",{
+      method:"POST", headers:{"Content-Type":"application/json"}, credentials:"omit",
+      body:JSON.stringify({space:actor?.space,key:actor?.key,op,args}), signal:AbortSignal.timeout(20000),
     });
     return await response.json();
   } catch {
@@ -26,11 +25,13 @@ export async function requestLive<T>(actor: string, op: string, args: unknown[] 
   }
 }
 
-export function createLiveAdapter(actor = ""): WorkspaceAdapter {
+export function createLiveAdapter(actor?: Access): WorkspaceAdapter {
   const listeners = new Set<(change:WorkspaceChange)=>void>();
   const notify = () => listeners.forEach(listener => listener({type:"updated"}));
+  let broadcast = () => {};
   const call = async <T>(op:string,args:unknown[]): AdapterResponse<T> => {
     const result = await requestLive<T>(actor,op,args);
+    if (result.ok) broadcast();
     if (result.ok || result.error.code === "STALE_REVISION") notify();
     return result;
   };
@@ -68,10 +69,11 @@ export function createLiveAdapter(actor = ""): WorkspaceAdapter {
       if (!actor || !LIVE_MODE_CONFIGURED) return ()=>{};
       listeners.add(listener);
       const db = browserDb();
-      const channel = db.channel("changes-"+actor).on("postgres_changes",{
-        event:"*",schema:"public",table:"tanin_signals",filter:"user_id=eq."+actor,
-      },notify).subscribe(status=>{if(status==="SUBSCRIBED") notify()});
-      const timer = window.setInterval(()=>{if(!document.hidden) notify()},60000);
+      // Send invalidations only. Every read still requires the private browser key.
+      const channel = db.channel("share-"+actor.space).on("broadcast", {event:"refresh"}, notify)
+        .subscribe(status=>{if(status==="SUBSCRIBED") { notify(); broadcast(); }});
+      broadcast = () => { void channel.send({type:"broadcast",event:"refresh",payload:{}}).catch(()=>{}); };
+      const timer = window.setInterval(()=>{if(!document.hidden) notify()},15000);
       return ()=>{listeners.delete(listener); window.clearInterval(timer); void db.removeChannel(channel)};
     },
   };

@@ -1,46 +1,23 @@
-# Live classroom setup
+# TANIN without accounts
 
-The [production workspace](https://tanin-six.vercel.app/app) is already configured. Use [the demo](https://tanin-six.vercel.app/demo) for sample data. For a new classroom on the existing deployment, start with verified accounts and step 5. Do not repeat the schema installation. The steps below also document how to provision a new deployment.
+[Start a personal desk](https://tanin-six.vercel.app/app) or [try the isolated sample workspace](https://tanin-six.vercel.app/demo). Neither requires an email, password or Supabase Auth session.
 
-Use a new Supabase project for this prototype. Do not run the historical 0001/0002 migrations alongside this setup. They describe a separate normalized model and are not used by this adapter.
+## Share a project
 
-1. Run [setup.sql](../supabase/live/setup.sql), then [002_invitations.sql](../supabase/live/002_invitations.sql) once each in the SQL editor. This assumes Supabase Auth, the standard database roles and the supabase_realtime publication.
-2. Enable email/password authentication with email confirmation. Set the Auth site URL to your deployment and allow the local development origin when testing.
-3. Copy [.env.example](../.env.example) to .env.local for development. Set the project URL, public anon or publishable key and server-only service role key. Never prefix the service key with NEXT_PUBLIC. Restart after changing settings. The public variables are captured at build time.
-4. Run npm ci and npm run dev using Node 22+. Open /app. Register and verify an account, then sign in. The account ID appears while waiting for a seat.
-5. A trusted operator checks the school roster and teacher's Auth ID independently. In SQL Editor, replace the example UUID with that verified teacher ID. Run this once per new division. Use a short section such as A or B-2. Never infer admission or teacher privileges from profile fields.
+1. Complete personal setup. In Teams, choose New team, fill in the project and check **Share by invitation**. Leaving it unchecked makes a local project.
+2. Open the new shared team. Under Members choose Invite, then Generate invite code. Send one code privately to each teammate. Anyone holding an unused code can join within 12 hours, until the project deadline.
+3. On a second browser, finish setup and go to Teams. Paste the code, select Check invite, confirm the name and deadline, then Accept and join.
+4. Use Back to personal to return to your local planner. Previously joined teams are listed under Teams.
 
-```sql
-with school as (
-  insert into public.tanin_schools(name) values ('Example School') returning id
-), grade as (
-  insert into public.tanin_classes(school_id,grade,stream)
-  select id,11,'Science' from school returning id
-), division as (
-  insert into public.tanin_divisions(class_id,section)
-  select id,'A' from grade returning id
-)
-insert into public.tanin_seats(user_id,division_id,role)
-select '00000000-0000-4000-8000-000000000003'::uuid, division.id, 'teacher' from division;
-```
+## Configure a new deployment
 
-For an existing division, insert only the seat using its division_id. For an expired seat, update issued_at to now() for the intended user_id only where accepted_at is null. Never switch an accepted seat to a new division or role without a corresponding data migration.
+Run [003_sharing.sql](../supabase/live/003_sharing.sql) once in a new Supabase project's SQL editor. The hosted prototype already has it. This migration is independent of earlier classroom tables. Set all three variables from [.env.example](../.env.example) before building. Keep the privileged key server-only. Enable Supabase Realtime Broadcast for rapid refresh. Personal mode and the demo work without configuration.
 
-6. In /app choose Check for invitation, accept and finish onboarding within 12 hours. The final save commits membership. A teacher can now invite a verified student account ID from Classroom. Students use Check for invitation and complete the same acceptance flow. People sends separate team invitations that expire after 12 hours. Per account, the server permits 10 invitation attempts and 40 new messages per minute.
-7. Import the tested GitHub branch in Vercel as a Next.js project. Use Node 22 or 24. Set all three environment variables in the intended deployment environments. Deploy a preview first and run the checks below before promoting. Confirm /demo works in an incognito browser without sign-in. Do not disable protection for unrelated deployments.
+The Next.js share route checks a random per-member browser key against a digest. A separate one-time code authorizes joining. The server filters each read, checks membership and validates edits using the existing domain commands. A revision check commits a join and code consumption together. Anonymous and authenticated database clients have no table grants. Broadcasts carry empty refresh events. Visible tabs also poll every 15 seconds.
 
-## Local integration tests
+## Limits and testing
 
-Use a dedicated test copy with no cloud credentials. Install @electric-sql/pglite outside the project and set NODE_PATH to its parent node_modules folder. Run node scripts/check-live-db.mjs to test the SQL, then node tests/e2e/class-fixture.cjs in a separate terminal. It creates a new in-memory database on every run. Auth and HTTP transport are test doubles. No Realtime service is provided.
-
-For that test copy only, set NEXT_PUBLIC_SUPABASE_URL to http://127.0.0.1:38978, NEXT_PUBLIC_SUPABASE_ANON_KEY to test-only and SUPABASE_SERVICE_ROLE_KEY to server-only-test. Build and start on 127.0.0.1 port 38979. Set CHROME_PATH to the browser executable and run node tests/e2e/class-browser.mjs. Never deploy the fixture or test settings.
-
-## Hosted acceptance checks
-
-Use fictional data and separate browser profiles. Have A create a team and invite B. Confirm B cannot read team content until accepting. Create a task, preview and apply a plan. Compare assignments on both screens. Try a direct message, unread badge, shared note and idea vote. Have B post a date and a teacher confirm it. Verify that the teacher cannot see the private team or DM. Change BOPS preferences, sign out, then sign back in. Verify a second account does not inherit those preferences. Confirm no workspace data is returned by an unauthenticated API call.
-
-## Storage and limitations
-
-One versioned JSON document per division holds the workspace and per-account preferences. A restricted SQL function serializes writes and checks the seat, role and expected revision. Browser roles cannot read the document. The Next.js route uses a privileged credential after checking the bearer token. Application permissions and filtered responses are therefore essential. RLS allows each signed-in user to read only their own revision signal. A signal triggers a fresh authenticated read. Visible tabs also refresh every minute. Revision activity can reveal that someone in the division made a change.
-
-This is a small-class prototype. It supports one division per account, one-year project horizons and operator-issued seats. There is no automatic import of browser data, automatic account erasure, message retention job or background notification service. Simultaneous changes can require a retry. Full-document reads and writes need replacement before scaling. Use synthetic data pending hosted access tests, privacy review and a retention plan.
+- Each shared team has its own workspace. Display name, time zone, skills and free project windows are copied when creating or joining. Busy labels, classes, private notes and the rest of the personal planner stay local. Later changes and assignments in other workspaces do not automatically change these slots.
+- Anyone using the same browser profile can access saved teams. Clearing site data or replacing the personal workspace loses the browser keys. There is no account recovery or owner transfer. This does not delete the hosted team. Use fictional profiles for the hackathon.
+- School and teacher verification are outside this account-free flow. Use the demo to explore teacher review. The previous protected school API and its records remain separate. [Archived classroom instructions](CLASSROOM_ARCHIVE.md) apply only to the earlier build.
+- Use Node 22 or newer. Run `npm run check`. With a configured server running, set BASE_URL and CHROME_PATH and run `node tests/e2e/sharing.mjs` on an authorized test target. This creates a synthetic team named TANIN-QA followed by a timestamp. Remove that specific fixture after testing. Set TANIN_LIVE=1 for the optional legacy API smoke check only on deployments configured for it.

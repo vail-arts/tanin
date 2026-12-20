@@ -1,5 +1,7 @@
 "use client";
 
+import { Sharing, enterTeam, sharingInfo } from "./Sharing";
+import { LIVE_MODE_CONFIGURED } from "@/data/live/adapter";
 import Link from "next/link";
 import { useState } from "react";
 import { effectiveInvitationStatus } from "@/core/domain/invitations";
@@ -24,8 +26,8 @@ export function TeamsView() {
       <PageHeader
         title="Teams"
         description="Project teams you belong to. People join only by accepting an invitation, which expires after 12 hours."
-        actions={
-          <button type="button" disabled={workspace.status !== "ready"} className={buttonClass("primary", "sm")} onClick={() => setCreating(true)}>
+        actions={workspace.status === "ready" && workspace.snapshot.mode !== "live" &&
+          <button type="button" className={buttonClass("primary", "sm")} onClick={() => setCreating(true)}>
             <Icon name="plus" className="size-4" /> New team
           </button>
         }
@@ -33,6 +35,7 @@ export function TeamsView() {
       <WorkspaceGate>
         {(ws, adapter) => (
           <>
+            <Sharing ws={ws} />
             <ReceivedInvitations ws={ws} adapter={adapter} />
             <TeamList ws={ws} onCreate={() => setCreating(true)} />
             <CreateTeamDialog open={creating} onClose={() => setCreating(false)} ws={ws} adapter={adapter} />
@@ -51,7 +54,7 @@ function TeamList({ ws, onCreate }: { ws: WorkspaceSnapshot; onCreate: () => voi
   if (teams.length === 0) {
     return (
       <Empty action={<button type="button" className={buttonClass("secondary", "sm")} onClick={onCreate}>Start a team</button>}>
-        You are not in a project team yet. Start one and invite classmates, or accept an invitation.
+        {ws.mode === "local" ? "No local teams yet. Start a team to plan your project." : "You are not in a project team yet. Start one and invite classmates, or accept an invitation."}
       </Empty>
     );
   }
@@ -159,6 +162,8 @@ function CreateTeamDialog({ open, onClose, ws, adapter }: { open: boolean; onClo
   const [purpose, setPurpose] = useState("");
   const [due, setDue] = useState(() => isoToLocalInput(new Date(Date.now() + 7 * 86_400_000).toISOString(), ws.timeZone));
   const [error, setError] = useState<string | null>(null);
+  const [share, setShare] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [created, setCreated] = useState<string | null>(null);
 
   const submit = async (e: React.FormEvent) => {
@@ -168,7 +173,14 @@ function CreateTeamDialog({ open, onClose, ws, adapter }: { open: boolean; onClo
     if (!name.trim()) return setError("Give the team a name.");
     if (!dueAt) return setError("Pick a due date and time.");
     if (Date.parse(dueAt) <= Date.now()) return setError("The due date must be in the future.");
-    const res = await adapter.createTeam({ name: name.trim(), dueAt, ...(purpose.trim() ? { purpose: purpose.trim() } : {}) });
+    const input = { name: name.trim(), dueAt, ...(purpose.trim() ? { purpose: purpose.trim() } : {}) };
+    if (share && ws.mode === "local") {
+      setBusy(true);
+      const message = await enterTeam(ws, input);
+      if (message) { setBusy(false); setError(message); }
+      return;
+    }
+    const res = await adapter.createTeam(input);
     if (!res.ok) return setError(errorText(res.error));
     setCreated(res.value.id);
     setName("");
@@ -176,6 +188,7 @@ function CreateTeamDialog({ open, onClose, ws, adapter }: { open: boolean; onClo
   };
 
   const close = () => {
+    setShare(false);
     setCreated(null);
     setError(null);
     onClose();
@@ -195,13 +208,13 @@ function CreateTeamDialog({ open, onClose, ws, adapter }: { open: boolean; onClo
         ) : (
           <>
             <button type="button" className={buttonClass("secondary")} onClick={close}>Cancel</button>
-            <button type="submit" form="create-team" className={buttonClass("primary")}>Create team</button>
+            <button type="submit" disabled={busy} form="create-team" className={buttonClass("primary")}>Create team</button>
           </>
         )
       }
     >
       {created ? (
-        <p className="text-sm">You are the owner. Add tasks and invite classmates from the team page.</p>
+        <p className="text-sm">{ws.mode === "local" ? "Saved on this browser. Open the team to add tasks." : "You are the owner. Add tasks and invite classmates from the team page."}</p>
       ) : (
         <form id="create-team" onSubmit={(e) => void submit(e)} className="grid gap-4">
           <Field label="Team name">{(id) => <TextInput id={id} value={name} maxLength={120} onChange={(e) => setName(e.target.value)} required />}</Field>
@@ -209,6 +222,8 @@ function CreateTeamDialog({ open, onClose, ws, adapter }: { open: boolean; onClo
             {(id, d) => <TextArea id={id} aria-describedby={d} rows={2} maxLength={300} value={purpose} onChange={(e) => setPurpose(e.target.value)} />}
           </Field>
           <Field label="Due">{(id) => <TextInput id={id} type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} required />}</Field>
+          {ws.mode === "local" && LIVE_MODE_CONFIGURED && <label className="text-sm"><input type="checkbox" checked={share} onChange={e => setShare(e.target.checked)} /> Share by invitation</label>}
+          {share && <p className="text-sm text-muted">{sharingInfo}</p>}
           {error ? <Notice tone="risk">{error}</Notice> : null}
         </form>
       )}

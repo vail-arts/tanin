@@ -19,7 +19,7 @@ type View = "browse" | "list";
 export function PeopleView() {
   return (
     <div className="px-4 py-6 md:px-8 md:py-8">
-      <PageHeader title="People" description="Classmates in your classroom. Profiles show shared fields only: name, class, self-reported skills and interests." />
+      <PageHeader title="People" description="Classmates and teammates who share a workspace with you." />
       <WorkspaceGate>{(ws, adapter) => <People ws={ws} adapter={adapter} />}</WorkspaceGate>
     </div>
   );
@@ -28,6 +28,7 @@ export function PeopleView() {
 function classmatesOf(ws: WorkspaceSnapshot): Profile[] {
   const mine = new Set(ws.classroomMembers.filter((m) => m.profileId === ws.currentUserId).map((m) => m.classroomId));
   const ids = new Set(ws.classroomMembers.filter((m) => mine.has(m.classroomId) && m.role === "student" && m.profileId !== ws.currentUserId).map((m) => m.profileId));
+  if (ws.mode === "live") for (const m of ws.teamMembers) if (m.profileId !== ws.currentUserId) ids.add(m.profileId);
   return ws.profiles.filter((p) => ids.has(p.id)).sort((a, b) => a.displayName.localeCompare(b.displayName));
 }
 
@@ -52,8 +53,8 @@ function People({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: WorkspaceAdap
     return (
       <Empty>
         {ws.mode === "local"
-          ? "Classmates appear here once your class is connected. This build keeps your workspace in this browser only, so there is no class list yet. The demo shows how it works."
-          : "No classmates yet."}
+          ? "There is no class list yet. Open a shared team to see its members, or try the classroom demo."
+          : ws.mode === "live" ? "Invite a teammate from the team page." : "No classmates yet."}
       </Empty>
     );
   }
@@ -112,7 +113,7 @@ function People({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: WorkspaceAdap
           labelOf={(p) => p.displayName}
           index={Math.min(index, people.length - 1)}
           onIndex={setIndex}
-          render={(p, active) => <ProfileCard p={p} active={active} onInvite={() => setInviting(p)} messageHref={ws.mode !== "local" && canMessage(ws, p.id) ? `${route("messages")}?to=${encodeURIComponent(p.id)}` : null} />}
+          render={(p, active) => <ProfileCard p={p} active={active} onInvite={ws.mode === "live" ? undefined : () => setInviting(p)} messageHref={ws.mode !== "local" && canMessage(ws, p.id) ? `${route("messages")}?to=${encodeURIComponent(p.id)}` : null} />}
         />
       ) : (
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
@@ -124,9 +125,9 @@ function People({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: WorkspaceAdap
                 <p className="mb-2 text-xs text-muted">{meta(p)}</p>
                 <SkillTags skills={p.skills} />
                 <span className="mt-2 -ml-2 flex flex-wrap gap-1">
-                  <button type="button" className={buttonClass("quiet", "sm")} onClick={() => setInviting(p)}>
+                  {ws.mode !== "live" && <button type="button" className={buttonClass("quiet", "sm")} onClick={() => setInviting(p)}>
                     Invite to a team
-                  </button>
+                  </button>}
                   {ws.mode !== "local" && canMessage(ws, p.id) ? (
                     <Link href={`${route("messages")}?to=${encodeURIComponent(p.id)}`} className={buttonClass("quiet", "sm")}>
                       <Icon name="chat" className="size-4" /> Message
@@ -146,7 +147,7 @@ function People({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: WorkspaceAdap
 const meta = (p: Profile) => [p.classLevel ? `Class ${p.classLevel}` : null, p.stream, p.section ? `Section ${p.section}` : null].filter(Boolean).join(", ");
 
 /** A paper index card: ruled lines, a sketched ring around the initials, skills as levels on a five-dot scale. */
-function ProfileCard({ p, active, onInvite, messageHref }: { p: Profile; active: boolean; onInvite: () => void; messageHref: string | null }) {
+function ProfileCard({ p, active, onInvite, messageHref }: { p: Profile; active: boolean; onInvite?: () => void; messageHref: string | null }) {
   return (
     <article className={`tn-ruled flex h-[19rem] flex-col rounded-2xl border border-ink bg-surface p-4 sm:h-[21rem] ${active ? "shadow-hard" : ""}`}>
       <div className="flex items-center gap-3">
@@ -172,9 +173,9 @@ function ProfileCard({ p, active, onInvite, messageHref }: { p: Profile; active:
       </ul>
       {p.interests.length ? <p className="mt-3 line-clamp-2 text-xs text-muted">Into {p.interests.join(", ")}</p> : null}
       <div className="mt-auto flex flex-wrap gap-2 pt-3">
-        <button type="button" className={buttonClass("primary", "sm")} onClick={onInvite} tabIndex={active ? 0 : -1}>
+        {onInvite && <button type="button" className={buttonClass("primary", "sm")} onClick={onInvite} tabIndex={active ? 0 : -1}>
           <Icon name="plus" className="size-4" /> Invite to a team
-        </button>
+        </button>}
         {messageHref ? (
           <Link href={messageHref} className={buttonClass("secondary", "sm")} tabIndex={active ? 0 : -1}>
             <Icon name="chat" className="size-4" /> Message

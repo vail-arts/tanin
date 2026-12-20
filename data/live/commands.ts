@@ -3,7 +3,7 @@ import { IdSchema, IsoTimeSchema } from "@/core/domain/schemas";
 import { REMOVABLE_COLLECTIONS, type WorkspaceAdapter } from "../adapter";
 import { createDemoAdapter, RECORD_SCHEMAS } from "../demo/adapter";
 import { addNotifications } from "../demo/services";
-import { acting, save, visible, type Division, type Seat } from "./workspace";
+import { acting, save, visible, type Division, type Member } from "./workspace";
 
 const methods = [
   "create",
@@ -24,7 +24,7 @@ const methods = [
 const denied = { ok: false, error: { code: "FORBIDDEN", message: "This change is not permitted." } } as const;
 const record = z.record(z.string(), z.unknown());
 
-export async function execute(doc: Division, seat: Seat, operation: string, args: unknown[], now: Date) {
+export async function execute(doc: Division, seat: Member, operation: string, args: unknown[], now: Date) {
   const ws = acting(doc, seat);
   const allowed = z.enum(methods).safeParse(operation);
   if (!allowed.success) return { result: denied };

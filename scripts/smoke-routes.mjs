@@ -2,9 +2,9 @@
 // Usage: npm run build && npm start (in another shell) && npm run smoke
 // Checks status codes, a server-rendered marker per route, and security headers. Exits non-zero on failure.
 const BASE = process.env.BASE_URL ?? "http://localhost:3000";
-// Set TANIN_LIVE=1 to require the sign-in gate and a configured, protected API.
+// Set TANIN_LIVE=1 to also check that the legacy school API is protected.
 const live = process.env.TANIN_LIVE === "1";
-const workspace = live ? "Try demo without signing in" : "Saved in this browser only";
+const workspace = "Saved in this browser only";
 
 const checks = [
   { path: "/", status: 200, marker: "Make room for what matters." },

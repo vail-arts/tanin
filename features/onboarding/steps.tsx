@@ -391,7 +391,7 @@ export function StepReview({ d }: { d: Draft }) {
       </dl>
       <WhatIf />
       <p className="mt-6 rounded-2xl border border-dashed border-[#101010] p-3 text-sm">
-        Signed-in workspaces sync across devices. Local workspaces stay in this browser. You can download a copy in Settings.
+        Your personal workspace stays in this browser. You can download a copy in Settings.
       </p>
     </div>
   );

@@ -46,14 +46,9 @@ function initialDraft(): Draft {
 
 type Phase = { kind: "wipe" } | { kind: "returning" } | { kind: "form" } | { kind: "intro"; ws: WorkspaceSnapshot; adapter: WorkspaceAdapter };
 
-import { AccountGate, type Placement } from "../workspace/AccountGate";
-import { createLiveAdapter, requestLive } from "@/data/live/adapter";
+import { clearShares } from "@/data/live/sharing";
 
 export function Onboarding() {
-  return <AccountGate onboarding>{(actor, invitation, placement)=><Setup actor={actor} invitation={invitation} placement={placement}/>}</AccountGate>;
-}
-
-function Setup({actor,invitation,placement}:{actor:string;invitation:string;placement?:Placement}) {
   const [phase, setPhase] = useState<Phase>({ kind: "wipe" });
   const [step, setStep] = useState(0);
   // Steps slide in the direction of travel.
@@ -62,7 +57,7 @@ function Setup({actor,invitation,placement}:{actor:string;invitation:string;plac
   useEffect(() => {
     lastStep.current = step;
   }, [step]);
-  const [d, setD] = useState<Draft>(()=>({...initialDraft(), ...placement}));
+  const [d, setD] = useState<Draft>(initialDraft);
   const [error, setError] = useState<string | null>(null);
   const [tried, setTried] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -72,12 +67,12 @@ function Setup({actor,invitation,placement}:{actor:string;invitation:string;plac
   const afterWipe = useCallback(() => {
     let exists = false;
     try {
-      exists = !actor && window.localStorage.getItem(LOCAL_STORAGE_KEY) !== null;
+      exists = window.localStorage.getItem(LOCAL_STORAGE_KEY) !== null;
     } catch {
       // storage blocked
     }
     setPhase(exists ? { kind: "returning" } : { kind: "form" });
-  }, [actor]);
+  }, []);
 
   // Move focus to the step title so screen readers announce the new step.
   const firstStep = useRef(true);
@@ -122,13 +117,6 @@ function Setup({actor,invitation,placement}:{actor:string;invitation:string;plac
       commitments: d.commitments.map((c) => ({ ...c, label: c.label.trim() || c.kind })),
     };
     const now = new Date();
-    if (actor) {
-      const result = await requestLive<WorkspaceSnapshot>(actor,"join",[answers,invitation]);
-      setSaving(false);
-      if (!result.ok) return setError(result.error.message);
-      setPhase({kind:"intro",ws:result.value,adapter:createLiveAdapter(actor)});
-      return;
-    }
     const storage = getBrowserStorage();
     const unavailable = "Browser storage is unavailable. Allow storage or free up space to create your workspace, or try the demo.";
     if (!storage) {
@@ -148,6 +136,7 @@ function Setup({actor,invitation,placement}:{actor:string;invitation:string;plac
       setError(unavailable);
       return;
     }
+    clearShares();
     setPhase({ kind: "intro", ws: res.value, adapter });
   };
 
@@ -170,7 +159,7 @@ function Setup({actor,invitation,placement}:{actor:string;invitation:string;plac
               Set up a new one
             </button>
           </div>
-          <p className="mt-3 text-xs text-[#6b6f76]">Setting up a new one replaces the workspace saved in this browser when you finish.</p>
+          <p className="mt-3 text-xs text-[#6b6f76]">Finishing setup replaces your personal workspace and removes saved team access from this browser.</p>
         </main>
       ) : phase.kind === "intro" ? (
         <BopsIntro ws={phase.ws} adapter={phase.adapter} />
@@ -203,7 +192,7 @@ function Setup({actor,invitation,placement}:{actor:string;invitation:string;plac
             }}
           >
             <div key={`s${step}`} className={stepDir}>
-              {step === 0 ? <StepAbout assigned={!!placement} d={d} set={set} errors={errors} /> : step === 1 ? <StepSubjects d={d} set={set} errors={errors} /> : step === 2 ? <StepSkills d={d} set={set} errors={errors} /> : step === 3 ? <StepTime d={d} set={set} errors={errors} /> : <StepReview d={d} />}
+              {step === 0 ? <StepAbout d={d} set={set} errors={errors} /> : step === 1 ? <StepSubjects d={d} set={set} errors={errors} /> : step === 2 ? <StepSkills d={d} set={set} errors={errors} /> : step === 3 ? <StepTime d={d} set={set} errors={errors} /> : <StepReview d={d} />}
             </div>
 
             {error || summary(errors) ? <p role="alert" className="tn-fade-up mt-6 rounded-xl border border-dashed border-[#b3261e] bg-white px-3 py-2 text-sm text-[#b3261e]">{error ?? summary(errors)}</p> : null}

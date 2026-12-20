@@ -18,7 +18,7 @@ npm run dev       # http://localhost:3000
 ```
 
 Open `/` and choose **Try demo** (sample data, no account) or **Get started** (your own workspace, saved in this
-browser only).
+browser only). In **Teams ? New team**, choose **Share by invitation** for a separate online project.
 
 Production build and checks:
 
@@ -38,8 +38,7 @@ node scripts/measure-js.mjs / /demo /onboarding   # JS actually loaded per route
 
 Browser scripts read `BASE_URL` (default `http://localhost:3000`) and `CHROME_PATH`.
 
-No environment variables are needed. The demo and the local workspace run entirely in the browser and never send
-anything to a server, email or push service. `.env.example` lists blank placeholders for live mode.
+The demo and personal workspace work without environment variables. Optional team sharing uses the three settings in `.env.example`.
 
 ## What works
 
@@ -66,7 +65,7 @@ anything to a server, email or push service. `.env.example` lists blank placehol
   messages between people who share a team or class, with unread counts. Classroom announcements with teacher confirm
   or correct, and invitations that expire after 12 hours. Members-only reads are enforced in the data layer and in the
   database rules. In the demo, conversations are labelled sample data and nothing is delivered to anyone. In the local
-  workspace, nothing can be sent until the shared backend exists, and the screens say so.
+  workspace, open a shared team to send messages. Teacher confirmation is available in the demo.
 - **BOPS.** The original pixel creature from TAIVYN, with colour tones, accessories (hat, beanie, glasses, headphones,
   scarf, bow tie), size, movement and quiet hours. It listens, thinks, talks, nods and turns into a bird while dragged.
   Typed commands always work; hold-to-talk uses the browser's own speech recognition only while the button is held. It
@@ -87,7 +86,7 @@ anything to a server, email or push service. `.env.example` lists blank placehol
 
 ## Backend setup (live mode)
 
-Use [the classroom setup](docs/LIVE.md) for a fresh Supabase project. With no environment settings, /app remains local. /demo always uses separate fictional records.
+Use [the account-free sharing setup](docs/LIVE.md) for a fresh Supabase project. With no environment settings, /app remains local. /demo always uses separate fictional records.
 
 ## Layout
 

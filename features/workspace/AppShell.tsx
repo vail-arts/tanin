@@ -1,5 +1,7 @@
 "use client";
 
+import { switchSpace } from "@/data/live/sharing";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -131,6 +133,7 @@ function DemoLabel({ persistence }: { persistence: "local" | "memory" | "server"
   return (
     <p className="flex min-w-0 items-center gap-2 text-sm">
       <span className="min-w-0 rounded border border-ink px-1.5 py-0.5 text-center text-xs font-medium leading-tight">{mode === "demo" ? "Demo · sample data" : mode === "live" ? "Shared workspace" : "Saved in this browser only"}</span>
+      {mode === "live" && <button type="button" className="text-xs underline" onClick={() => switchSpace()}>Back to personal</button>}
       {persistence === "memory" ? <span className="hidden text-xs text-muted sm:inline">Changes last until you close this tab</span> : null}
     </p>
   );

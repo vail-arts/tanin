@@ -61,7 +61,7 @@ function Messages({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: WorkspaceAd
       <>
         <PageHeader title="Messages" />
         <Notice>
-          Direct messages need the shared backend, so they can reach a real person. This workspace is saved in this browser only, so there is nobody to message yet. See README, section Backend, to set it up. The demo has sample conversations to try.
+          Open a shared team from <Link className="underline" href={route("teams")}>Teams</Link> to message a teammate. The demo has sample conversations to try.
         </Notice>
       </>
     );

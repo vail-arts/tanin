@@ -1,5 +1,7 @@
 "use client";
 
+import { CodeDialog } from "./Sharing";
+
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -214,7 +216,7 @@ function TeamDetail({ ws, adapter, teamId }: { ws: WorkspaceSnapshot; adapter: W
           </div>
 
           <div className="flex min-w-0 flex-col gap-4">
-            <Panel title="Members" action={canManage ? <button type="button" className={buttonClass("secondary", "sm")} onClick={() => setInviting(true)}><Icon name="plus" className="size-4" /> Invite</button> : null}>
+            <Panel title="Members" action={canManage && ws.mode !== "local" ? <button type="button" className={buttonClass("secondary", "sm")} onClick={() => setInviting(true)}><Icon name="plus" className="size-4" /> Invite</button> : null}>
               <ul className="flex flex-col gap-3">
                 {o.members.map(({ membership, profile }) => {
                   const m = wl?.metrics.find((x) => x.memberId === profile.id);
@@ -278,7 +280,7 @@ function TeamDetail({ ws, adapter, teamId }: { ws: WorkspaceSnapshot; adapter: W
       {editing ? <TaskEditor open onClose={() => setEditing(null)} ws={ws} adapter={adapter} projectId={o.team.projectId} task={editing === "new" ? null : editing} /> : null}
       {assigning ? <AssignDialog open onClose={() => setAssigning(null)} ws={ws} adapter={adapter} task={assigning} revision={o.team.revision} memberIds={memberIds} /> : null}
       {templating ? <TemplateDialog open onClose={() => setTemplating(false)} ws={ws} adapter={adapter} projectId={o.team.projectId} projectDueAt={o.team.dueAt} /> : null}
-      {inviting ? <InviteDialog open onClose={() => setInviting(false)} ws={ws} adapter={adapter} teamId={teamId} /> : null}
+      {inviting && ws.mode === "live" ? <CodeDialog onClose={() => setInviting(false)} /> : inviting ? <InviteDialog open onClose={() => setInviting(false)} ws={ws} adapter={adapter} teamId={teamId} /> : null}
     </>
   );
 }

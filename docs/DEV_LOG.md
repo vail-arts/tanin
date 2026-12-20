@@ -1,3 +1,13 @@
+## 20 December 2026 ? Account-free prototype
+
+The team requested direct access without a login session. Codex helped remove the sign-in gate, reconnect local onboarding and add optional shared projects. Personal desks and judge fixtures use separate browser records. The public app does not use the former classroom enrollment flow. BOPS and the workload engine are unchanged.
+
+Each shared project has a server-side Supabase record. Members join by explicitly accepting a one-use code valid for up to 12 hours. A browser key identifies a member only within that project. The team receives a snapshot of usable project slots, skills, display name and time zone. See [setup and limitations](LIVE.md) for details.
+
+Tested a production build with two separate browser profiles and fictional data. Verified onboarding without login requests, invitation consumption, rejection of reused codes, chat delivery without a refresh, shared notes, idea voting, direct messages, unread indicators and viewing an applied assignment on the other screen. The local test suite passed 351 tests and the configured server passed 17 route checks. Confirmed RLS on both new tables and no direct table privileges for browser roles. These are prototype checks, not a full security assessment.
+
+---
+
 # AI & development log — TANIN by TANENT
 
 ## 20 December 2026 · Supabase integration

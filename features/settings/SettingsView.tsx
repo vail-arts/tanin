@@ -4,7 +4,7 @@ import { useId, useRef, useState } from "react";
 import type { BopsSettings, Profile, WorkspaceSnapshot } from "@/core/domain/types";
 import type { ThemeMode } from "@/core/theme";
 import type { WorkspaceAdapter } from "@/data/adapter";
-import { SignOut } from "../workspace/AccountGate";
+import { clearShares, switchSpace } from "@/data/live/sharing";
 import { LOCAL_STORAGE_KEY } from "@/data/local/seed";
 import { AVATAR_SIZE, BopsAvatar } from "@/features/bops/Avatar";
 import { checkEntry, checkName, checkSection } from "@/features/onboarding/validate";
@@ -110,7 +110,7 @@ function ProfileSettings({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: Work
         </Field>
         <Field label="Stream">{(id) => <TextInput id={id} readOnly={ws.mode === "live"} value={stream} maxLength={60} onChange={(e) => setStream(e.target.value)} placeholder="Science" />}</Field>
         <Field label="Section">{(id) => <TextInput id={id} readOnly={ws.mode === "live"} value={section} maxLength={20} onChange={(e) => setSection(e.target.value)} />}</Field>
-        {ws.mode === "live" && <p className="text-sm text-muted sm:col-span-2">Class, stream and section come from your accepted invitation.</p>}
+        {ws.mode === "live" && <p className="text-sm text-muted sm:col-span-2">Team invites do not grant school or class membership.</p>}
         <Field label="Interests" hint="Separate with commas">{(id, d) => <TextInput id={id} aria-describedby={d} value={interests} onChange={(e) => setInterests(e.target.value)} />}</Field>
         <fieldset className="sm:col-span-2">
           <legend className="mb-1 text-sm font-medium">Skills</legend>
@@ -345,6 +345,7 @@ function DataSettings({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: Workspa
       return;
     }
     try {
+      clearShares();
       window.localStorage.removeItem(LOCAL_STORAGE_KEY);
       window.localStorage.removeItem(ONBOARDING_SEEN_KEY);
     } catch {
@@ -358,11 +359,11 @@ function DataSettings({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: Workspa
       <p className="text-sm">
         {isDemo
           ? "This workspace uses made-up sample people and stays in this browser. Nothing is sent to a server."
-          : mode === "live" ? "Your signed-in workspace syncs across devices." : "Your workspace is saved in this browser only. It is not backed up, and clearing site data removes it. Download a copy to keep one."}
+          : mode === "live" ? "This team syncs online. Clearing site data loses your access on this browser." : "Your workspace is saved in this browser only. It is not backed up, and clearing site data removes it. Download a copy to keep one."}
       </p>
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <button type="button" className={buttonClass("secondary", "sm")} onClick={exportData}>Download a copy (JSON)</button>
-        {mode === "live" ? <SignOut/> : <button type="button" className={buttonClass("destructive", "sm")} onClick={() => dialogRef.current?.showModal()}>
+        {mode === "live" ? <button type="button" className={buttonClass("secondary", "sm")} onClick={() => switchSpace()}>Back to personal workspace</button> : <button type="button" className={buttonClass("destructive", "sm")} onClick={() => dialogRef.current?.showModal()}>
           {isDemo ? "Reset demo data" : "Delete and start over"}
         </button>}
         {message ? <p role="status" className="text-sm">{message}</p> : null}
@@ -373,7 +374,7 @@ function DataSettings({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: Workspa
           <p className="mt-2 text-sm text-muted">
             {isDemo
               ? "Your changes to the sample workspace are replaced with the original sample data. Theme settings are kept."
-              : "Everything you set up in this browser is deleted, and you go back to the start. This cannot be undone."}
+              : "Your personal data and saved team access will be removed from this browser. Shared teams remain online. This cannot be undone."}
           </p>
           <div className="mt-5 flex flex-wrap justify-end gap-2">
             <button type="button" className={buttonClass("secondary")} onClick={() => dialogRef.current?.close()} autoFocus>Cancel</button>
@@ -393,7 +394,7 @@ function AboutBuild() {
         <li>TANIN by TANENT. Planning uses a built-in workload algorithm.</li>
         <li>The wordmark is drawn from the letter outlines of TANENT&apos;s TAIVYN project.</li>
         <li>BOPS is the original pixel character from TAIVYN, drawn in code, with new colours and accessories.</li>
-        <li>{mode === "live" ? "Your account syncs across devices." : mode === "demo" ? "Sample data stays in this browser." : "This workspace is saved on this device only."}</li>
+        <li>{mode === "live" ? "Team changes sync online. Access is saved on this browser." : mode === "demo" ? "Sample data stays in this browser." : "This workspace is saved on this device only."}</li>
       </ul>
     </Panel>
   );

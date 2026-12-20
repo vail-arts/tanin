@@ -60,9 +60,14 @@ export function Conversation({
   const thread = scope === "direct" ? ws.directThreads.find((t) => t.id === scopeId) : undefined;
   const lastOther = [...list].reverse().find((m) => m.authorId !== me)?.createdAt;
   const seen = thread?.readAt[me];
+  const pendingRead = useRef<string | null>(null);
   useEffect(() => {
     if (!thread || !lastOther || (seen && Date.parse(seen) >= Date.parse(lastOther))) return;
-    void adapter.update("directThreads", thread.id, { readAt: { ...thread.readAt, [me]: new Date().toISOString() } });
+    const receipt = thread.id + ":" + lastOther;
+    if (pendingRead.current === receipt) return;
+    pendingRead.current = receipt;
+    void adapter.update("directThreads", thread.id, { readAt: { ...thread.readAt, [me]: new Date().toISOString() } })
+      .then(result => { if (!result.ok && pendingRead.current === receipt) pendingRead.current = null; });
   }, [thread, lastOther, seen, me, adapter]);
 
   const autosize = () => {
@@ -134,7 +139,7 @@ export function Conversation({
       {error ? <div className="mt-2"><Notice tone="risk">{error}</Notice></div> : null}
       {offline ? (
         <p className="mt-3 rounded-xl border border-dashed border-line px-3 py-2 text-xs text-muted">
-          Messages reach teammates only when the shared backend is set up (README, section Backend). This workspace lives in this browser, so nothing can be sent from here.
+          This team is saved in this browser only. Create a team with sharing enabled to send messages.
         </p>
       ) : (
         <form
