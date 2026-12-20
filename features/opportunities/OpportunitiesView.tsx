@@ -184,20 +184,26 @@ function AddOpportunity({ ws, adapter, onDone }: { ws: WorkspaceSnapshot; adapte
 function ToolShelf() {
   return (
     <Panel title="Tools worth a look">
-      <p className="mb-3 text-sm text-muted">Outside tools students commonly use. TANIN does not connect to them or send them your data; each opens in a new tab.</p>
-      <dl className="flex flex-col gap-3">
+      <p className="mb-4 text-sm text-muted">Each tool opens in a new tab. Your TANIN workspace stays private.</p>
+      <dl className="flex flex-col gap-4">
         {Object.entries(TOOL_SUGGESTIONS).map(([cat, tools]) => (
           <div key={cat}>
             <dt className="text-xs font-semibold">{TOOL_LABEL[cat] ?? cat}</dt>
             <dd>
-              <ul className="mt-1 flex flex-col gap-0.5">
+              <ul className="mt-2 flex flex-col gap-2">
                 {tools.filter((t) => isSafeExternalUrl(t.url)).map((t) => (
-                  <li key={t.name + t.url} className="text-sm">
-                    <a href={t.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-medium underline-offset-4 hover:underline">
-                      {t.name} <Icon name="external" className="size-3" />
+                  <li key={t.name + t.url} className="flex items-center gap-3 text-sm">
+                    <a
+                      href={t.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`${buttonClass("secondary", "sm")} h-10 w-28 shrink-0 hover:-translate-y-px hover:shadow-hard focus-visible:shadow-hard`}
+                    >
+                      <span className="flex-1 text-left">{t.name}</span>
+                      <Icon name="external" className="size-3.5 shrink-0" />
                       <span className="sr-only">(opens in a new tab)</span>
                     </a>
-                    <span className="text-muted">, {t.why.charAt(0).toLowerCase() + t.why.slice(1)}</span>
+                    <span className="min-w-0 text-muted">{t.why}</span>
                   </li>
                 ))}
               </ul>
