@@ -72,7 +72,7 @@ const toggle = (list: readonly string[], v: string) => (list.includes(v) ? list.
 
 // ---------------------------------------------------------------- 1. about you
 
-export function StepAbout({ d, set, errors = {} }: { d: Draft; set: (p: Partial<Draft>) => void; errors?: Errors }) {
+export function StepAbout({ d, set, errors = {}, assigned = false }: { d: Draft; set: (p: Partial<Draft>) => void; errors?: Errors; assigned?: boolean }) {
   const zones = [...new Set([d.timeZone, "Asia/Kolkata", "Asia/Dubai", "Asia/Singapore", "Europe/London", "America/New_York", "UTC"])];
   return (
     <div className="grid gap-5 sm:grid-cols-2">
@@ -81,9 +81,9 @@ export function StepAbout({ d, set, errors = {} }: { d: Draft; set: (p: Partial<
         <input id="ob-name" className={`${input} ${bad(errors.name)}`} value={d.displayName} maxLength={60} autoComplete="given-name" aria-invalid={errors.name ? true : undefined} aria-describedby={errors.name ? "ob-name-err" : "ob-name-hint"} onChange={(e) => set({ displayName: e.target.value })} autoFocus />
         {errors.name ? <FieldError id="ob-name-err" msg={errors.name} /> : <p id="ob-name-hint" className="mt-1.5 text-xs text-[#6b6f76]">Your first name or a nickname, 2 to 40 letters.</p>}
       </div>
-      <fieldset>
+      <fieldset disabled={assigned}>
         <legend className={label}>Class</legend>
-        <p className="mb-2 text-sm text-[#4a4d52]">Class and section are personal details. They do not verify your school or connect you to other students.</p>
+        <p className="mb-2 text-sm text-[#4a4d52]">{assigned ? "Your class details come from your invitation." : "Class and section are personal details. They do not verify your school or connect you to other students."}</p>
         <div className="flex gap-2">
           {([11, 12] as const).map((c) => (
             <button key={c} type="button" aria-pressed={d.classLevel === c} onClick={() => set({ classLevel: d.classLevel === c ? undefined : c })} className={`min-h-11 flex-1 rounded-xl border text-sm font-medium transition-colors active:scale-95 ${d.classLevel === c ? "border-[#101010] bg-[#101010] text-white" : "border-[#cfd2d6] bg-white"}`}>
@@ -94,14 +94,14 @@ export function StepAbout({ d, set, errors = {} }: { d: Draft; set: (p: Partial<
       </fieldset>
       <div>
         <label htmlFor="ob-stream" className={label}>Stream <span className="font-normal text-[#6b6f76]">(optional)</span></label>
-        <select id="ob-stream" className={input} value={d.stream ?? ""} onChange={(e) => set({ stream: e.target.value || undefined })}>
+        <select disabled={assigned} id="ob-stream" className={input} value={d.stream ?? ""} onChange={(e) => set({ stream: e.target.value || undefined })}>
           <option value="">Not set</option>
           {["Science", "Science (PCM)", "Science (PCB)", "Commerce", "Humanities", "Vocational", ...(d.stream && !["Science", "Science (PCM)", "Science (PCB)", "Commerce", "Humanities", "Vocational"].includes(d.stream) ? [d.stream] : [])].map((o) => <option key={o} value={o}>{o}</option>)}
         </select>
       </div>
       <div>
         <label htmlFor="ob-section" className={label}>Section <span className="font-normal text-[#6b6f76]">(optional)</span></label>
-        <input id="ob-section" className={`${input} ${bad(errors.section)}`} value={d.section ?? ""} maxLength={12} placeholder="A" aria-invalid={errors.section ? true : undefined} aria-describedby={errors.section ? "ob-section-err" : undefined} onChange={(e) => set({ section: e.target.value })} />
+        <input readOnly={assigned} id="ob-section" className={`${input} ${bad(errors.section)}`} value={d.section ?? ""} maxLength={12} placeholder="A" aria-invalid={errors.section ? true : undefined} aria-describedby={errors.section ? "ob-section-err" : undefined} onChange={(e) => set({ section: e.target.value })} />
         <FieldError id="ob-section-err" msg={errors.section} />
       </div>
       <div>

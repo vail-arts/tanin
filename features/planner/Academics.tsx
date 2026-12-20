@@ -135,7 +135,7 @@ export function ExamsPanel({ ws, adapter, now }: { ws: WorkspaceSnapshot; adapte
   const exams = ws.exams
     .filter((e) => e.ownerId === ws.currentUserId && e.status !== "cancelled")
     .sort((a, b) => (a.dueAt ? toMs(a.dueAt) : Infinity) - (b.dueAt ? toMs(b.dueAt) : Infinity));
-  const subjectName = (id: string) => ws.subjects.find((s) => s.id === id)?.name ?? "Subject";
+  const subjectName = (id: string) => ws.subjects.find((s) => s.id === id)?.name ?? (id === "classroom" ? "Classroom" : "Subject");
   const today = localDayStartMs(now, ws.timeZone);
   return (
     <Panel

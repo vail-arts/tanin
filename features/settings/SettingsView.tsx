@@ -101,15 +101,16 @@ function ProfileSettings({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: Work
         <Field label="Name" className="sm:col-span-2">{(id) => <TextInput id={id} value={name} maxLength={80} onChange={(e) => setName(e.target.value)} required />}</Field>
         <Field label="Class">
           {(id) => (
-            <Select id={id} value={classLevel} onChange={(e) => setClassLevel(e.target.value)}>
+            <Select id={id} disabled={ws.mode === "live"} value={classLevel} onChange={(e) => setClassLevel(e.target.value)}>
               <option value="">Not set</option>
               <option value="11">Class 11</option>
               <option value="12">Class 12</option>
             </Select>
           )}
         </Field>
-        <Field label="Stream">{(id) => <TextInput id={id} value={stream} maxLength={60} onChange={(e) => setStream(e.target.value)} placeholder="Science" />}</Field>
-        <Field label="Section">{(id) => <TextInput id={id} value={section} maxLength={20} onChange={(e) => setSection(e.target.value)} />}</Field>
+        <Field label="Stream">{(id) => <TextInput id={id} readOnly={ws.mode === "live"} value={stream} maxLength={60} onChange={(e) => setStream(e.target.value)} placeholder="Science" />}</Field>
+        <Field label="Section">{(id) => <TextInput id={id} readOnly={ws.mode === "live"} value={section} maxLength={20} onChange={(e) => setSection(e.target.value)} />}</Field>
+        {ws.mode === "live" && <p className="text-sm text-muted sm:col-span-2">Class, stream and section come from your accepted invitation.</p>}
         <Field label="Interests" hint="Separate with commas">{(id, d) => <TextInput id={id} aria-describedby={d} value={interests} onChange={(e) => setInterests(e.target.value)} />}</Field>
         <fieldset className="sm:col-span-2">
           <legend className="mb-1 text-sm font-medium">Skills</legend>
@@ -385,13 +386,14 @@ function DataSettings({ ws, adapter }: { ws: WorkspaceSnapshot; adapter: Workspa
 }
 
 function AboutBuild() {
+  const mode = useMode();
   return (
     <Panel title="About this build">
       <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm">
         <li>TANIN by TANENT. Planning uses a built-in workload algorithm.</li>
         <li>The wordmark is drawn from the letter outlines of TANENT&apos;s TAIVYN project.</li>
         <li>BOPS is the original pixel character from TAIVYN, drawn in code, with new colours and accessories.</li>
-        <li>Sign-in and shared teams across devices need the live server, which is not configured in this build.</li>
+        <li>{mode === "live" ? "Your account syncs across devices." : mode === "demo" ? "Sample data stays in this browser." : "This workspace is saved on this device only."}</li>
       </ul>
     </Panel>
   );

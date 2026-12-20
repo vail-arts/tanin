@@ -46,14 +46,14 @@ function initialDraft(): Draft {
 
 type Phase = { kind: "wipe" } | { kind: "returning" } | { kind: "form" } | { kind: "intro"; ws: WorkspaceSnapshot; adapter: WorkspaceAdapter };
 
-import { AccountGate } from "../workspace/AccountGate";
+import { AccountGate, type Placement } from "../workspace/AccountGate";
 import { createLiveAdapter, requestLive } from "@/data/live/adapter";
 
 export function Onboarding() {
-  return <AccountGate onboarding>{actor=><Setup actor={actor}/>}</AccountGate>;
+  return <AccountGate onboarding>{(actor, invitation, placement)=><Setup actor={actor} invitation={invitation} placement={placement}/>}</AccountGate>;
 }
 
-function Setup({actor}:{actor:string}) {
+function Setup({actor,invitation,placement}:{actor:string;invitation:string;placement?:Placement}) {
   const [phase, setPhase] = useState<Phase>({ kind: "wipe" });
   const [step, setStep] = useState(0);
   // Steps slide in the direction of travel.
@@ -62,7 +62,7 @@ function Setup({actor}:{actor:string}) {
   useEffect(() => {
     lastStep.current = step;
   }, [step]);
-  const [d, setD] = useState<Draft>(initialDraft);
+  const [d, setD] = useState<Draft>(()=>({...initialDraft(), ...placement}));
   const [error, setError] = useState<string | null>(null);
   const [tried, setTried] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -123,7 +123,7 @@ function Setup({actor}:{actor:string}) {
     };
     const now = new Date();
     if (actor) {
-      const result = await requestLive<WorkspaceSnapshot>(actor,"join",[answers]);
+      const result = await requestLive<WorkspaceSnapshot>(actor,"join",[answers,invitation]);
       setSaving(false);
       if (!result.ok) return setError(result.error.message);
       setPhase({kind:"intro",ws:result.value,adapter:createLiveAdapter(actor)});
@@ -203,7 +203,7 @@ function Setup({actor}:{actor:string}) {
             }}
           >
             <div key={`s${step}`} className={stepDir}>
-              {step === 0 ? <StepAbout d={d} set={set} errors={errors} /> : step === 1 ? <StepSubjects d={d} set={set} errors={errors} /> : step === 2 ? <StepSkills d={d} set={set} errors={errors} /> : step === 3 ? <StepTime d={d} set={set} errors={errors} /> : <StepReview d={d} />}
+              {step === 0 ? <StepAbout assigned={!!placement} d={d} set={set} errors={errors} /> : step === 1 ? <StepSubjects d={d} set={set} errors={errors} /> : step === 2 ? <StepSkills d={d} set={set} errors={errors} /> : step === 3 ? <StepTime d={d} set={set} errors={errors} /> : <StepReview d={d} />}
             </div>
 
             {error || summary(errors) ? <p role="alert" className="tn-fade-up mt-6 rounded-xl border border-dashed border-[#b3261e] bg-white px-3 py-2 text-sm text-[#b3261e]">{error ?? summary(errors)}</p> : null}

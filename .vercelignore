@@ -1,0 +1,13 @@
+.git
+.env*
+docs
+bench
+tests
+test-results
+supabase
+scripts
+coverage
+*.log
+*.tsbuildinfo
+AGENTS.md
+README.md

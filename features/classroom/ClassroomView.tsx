@@ -6,6 +6,7 @@ import { useState } from "react";
 import { formatDateTime, toMs } from "@/core/domain/time";
 import type { Announcement, WorkspaceSnapshot } from "@/core/domain/types";
 import type { WorkspaceAdapter } from "@/data/adapter";
+import { requestLive } from "@/data/live/adapter";
 import { Field, isoToLocalInput, localInputToIso, Modal, Select, TextArea, TextInput } from "@/features/ui/forms";
 import { Icon } from "@/features/workspace/Icon";
 import { buttonClass, Empty, Notice, PageHeader, Panel, Status } from "@/features/workspace/ui";
@@ -40,6 +41,24 @@ export function ClassroomView({ classroomId }: { classroomId: string }) {
   );
 }
 
+function InviteStudent({actor}:{actor:string}) {
+  const [id,setId] = useState("");
+  const [busy,setBusy] = useState(false);
+  const [notice,setNotice] = useState("");
+  return <form className="my-4 flex flex-wrap items-end gap-3" onSubmit={async e=>{
+    e.preventDefault();
+    setBusy(true);
+    const res = await requestLive(actor,"inviteStudent",[id.trim()]);
+    setBusy(false);
+    if (res.ok) setId("");
+    setNotice(res.ok ? "Invitation ready for 12 hours. Ask the student to check for it in TANIN." : res.error.message);
+  }}>
+    <Field label="Student account ID">{key=><TextInput id={key} required maxLength={36} value={id} onChange={e=>setId(e.target.value)}/>}</Field>
+    <button disabled={busy} type="submit" className={buttonClass("secondary","sm")}>Invite student</button>
+    {notice && <p role="status" className="w-full text-sm">{notice}</p>}
+  </form>;
+}
+
 function Classroom({ ws, adapter, classroomId, isTeacher }: { ws: WorkspaceSnapshot; adapter: WorkspaceAdapter; classroomId: string; isTeacher: boolean }) {
   const focus = useSearchParams()?.get("announcement") ?? null;
   const mode = useMode();
@@ -60,13 +79,14 @@ function Classroom({ ws, adapter, classroomId, isTeacher }: { ws: WorkspaceSnaps
     <>
       <PageHeader
         title={classroom.name}
-        description={`${students} students${teacher ? `, teacher: ${nameOf(teacher.profileId)}` : ""}. Subjects: ${classroom.subjects.join(", ")}.`}
+        description={`${students} students${teacher ? `, teacher: ${nameOf(teacher.profileId)}` : ""}.${classroom.subjects.length ? " Subjects: "+classroom.subjects.join(", ")+ "." : ""}`}
         actions={
           <button type="button" className={buttonClass("primary", "sm")} onClick={() => setPosting(true)}>
             <Icon name="plus" className="size-4" /> Post
           </button>
         }
       />
+      {isTeacher && mode === "live" && <InviteStudent actor={ws.currentUserId}/>}
       {isTeacher ? (
         <Notice>You are this classroom&apos;s teacher. Confirming a date updates every student&apos;s calendar and exam list.</Notice>
       ) : mode === "demo" && unconfirmed.length && teacher ? (

@@ -1,5 +1,13 @@
 # AI & development log — TANIN by TANENT
 
+## 20 December 2026 · Public prototype and integration checks
+
+Codex linked the GitHub repository to Vercel and deployed the [judge demo](https://tanin-six.vercel.app/demo). The public release uses browser storage while hosted Supabase access is pending. No runtime AI was added.
+
+- Added teacher-issued classroom invitations, including recipient verification, expiry checks and server-side limits on invitations and messages. Class details now come from the invitation.
+- Synced confirmed exams with students' planners and BOPS, including corrections and cancellations. Applied plans notify the other team members.
+- Added repeatable browser integration checks with isolated sessions, disposable embedded PostgreSQL and a loopback sign-in fixture. This checks application logic without making claims about hosted authentication or instant delivery.
+
 ## 20 December 2026 · Backend integration
 
 Codex inspected the existing workspace, ran the unmodified app in a temporary copy and then implemented the approved backend changes. The team specified a deterministic tool with typed BOPS commands and no runtime AI. The workload engine, BOPS artwork, voice implementation and sketchbook styling were preserved.

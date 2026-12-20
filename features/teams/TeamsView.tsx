@@ -13,18 +13,19 @@ import { useNow } from "@/features/workspace/hooks";
 import { Icon } from "@/features/workspace/Icon";
 import { buttonClass, Empty, Notice, PageHeader } from "@/features/workspace/ui";
 import { WorkspaceGate } from "@/features/workspace/WorkspaceGate";
-import { useRoute } from "@/features/workspace/WorkspaceProvider";
+import { useRoute, useWorkspaceState } from "@/features/workspace/WorkspaceProvider";
 import { errorText } from "./TaskDialogs";
 
 export function TeamsView() {
   const [creating, setCreating] = useState(false);
+  const workspace = useWorkspaceState();
   return (
     <div className="px-4 py-6 md:px-8 md:py-8">
       <PageHeader
         title="Teams"
         description="Project teams you belong to. People join only by accepting an invitation, which expires after 12 hours."
         actions={
-          <button type="button" className={buttonClass("primary", "sm")} onClick={() => setCreating(true)}>
+          <button type="button" disabled={workspace.status !== "ready"} className={buttonClass("primary", "sm")} onClick={() => setCreating(true)}>
             <Icon name="plus" className="size-4" /> New team
           </button>
         }

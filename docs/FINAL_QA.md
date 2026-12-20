@@ -1,5 +1,11 @@
 # TANIN · Final QA and MG4 engineering review
 
+## 20 December 2026 · Public demo and classroom checks
+
+- The production build and type check passed, with 349 tests in 34 files. All 16 smoke routes and the flows and interactions suites passed against the public Vercel prototype in browser-only mode.
+- With three fresh browser sessions the classroom fixture checked teacher onboarding, two student invitations and acceptances, team creation, membership, teacher isolation from a private team, chat, idea voting, note persistence and assignment of an owner after applying the plan. The initial 403 for each student before the teacher issues an invitation is expected.
+- These checks used embedded PostgreSQL with the live migrations and local substitutes for Supabase Auth and HTTP transport. Cross-user reads were verified by reloading. Hosted Supabase and Realtime are still pending. See [the setup and test guide](LIVE.md).
+
 ## 20 December 2026 · Windows integration checks
 
 - Node 24.16.0, Next.js 16.5.3. npm run check passed type checking, 348 tests in 34 files and the production build. The original baseline had 346 tests in 32 files. The prior placeholder tests were consolidated.
