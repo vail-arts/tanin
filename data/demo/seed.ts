@@ -1,0 +1,485 @@
+/**
+ * Synthetic demo workspace (docs/DEMO_FIXTURES.md). Every name, classroom, event and task here is invented
+ * and labelled as sample data. Dates are built relative to the launch time so judges always see upcoming items:
+ * the planning day ("D1") is the next local day after launch, so seeded project windows are never in the past.
+ */
+import { INVITATION_TTL_MS, WORKSPACE_SCHEMA_VERSION } from "@/core/domain/schemas";
+import { addLocalDays, getZonedParts, MINUTE_MS, toIso, zonedTimeToUtc } from "@/core/domain/time";
+import type { WorkspaceSnapshot } from "@/core/domain/types";
+
+export const DEMO_TIME_ZONE = "Asia/Kolkata";
+export const DEMO_LABEL = "Demo · sample data";
+
+export const DEMO_IDS = {
+  school: "school-sample",
+  classroom: "class-11-sci-a",
+  teacher: "member-teacher",
+  riya: "member-riya",
+  aarav: "member-aarav",
+  nisha: "member-nisha",
+  kabir: "member-kabir",
+  dev: "member-dev",
+  physicsTeam: "team-physics",
+  physicsProject: "project-physics",
+  impossibleTeam: "team-circuit",
+  impossibleProject: "project-circuit",
+  taskPrototype: "task-prototype",
+  taskData: "task-data",
+  taskResearch: "task-research",
+  taskSlides: "task-slides",
+  taskReview: "task-review",
+  taskCircuit: "task-circuit",
+  kabirInvitation: "inv-kabir-physics",
+  announcementPhysicsTest: "ann-physics-test",
+  announcementChemPractical: "ann-chem-practical",
+  noteFirst: "note-project-ideas",
+} as const;
+
+export interface DemoSeedOptions {
+  readonly now: Date;
+  readonly timeZone?: string;
+}
+
+export function createDemoSeed({ now, timeZone = DEMO_TIME_ZONE }: DemoSeedOptions): WorkspaceSnapshot {
+  const nowMs = now.getTime();
+  const today = getZonedParts(nowMs, timeZone);
+  /** Instant for local day offset `d` (0 = launch day) at hh:mm in the demo zone. */
+  const at = (d: number, hour: number, minute = 0) => zonedTimeToUtc({ ...addLocalDays(today, d), hour, minute }, timeZone);
+  const ago = (minutes: number) => toIso(Math.floor(nowMs / MINUTE_MS) * MINUTE_MS - minutes * MINUTE_MS);
+  const invitationCreated = ago(0);
+  const id = DEMO_IDS;
+  const common = { timezone: timeZone, schoolId: id.school, classLevel: 11 as const, stream: "Science", section: "A" };
+  const subjects = ["Physics", "Chemistry", "Mathematics", "English", "Computer Science"];
+
+  return {
+    schemaVersion: WORKSPACE_SCHEMA_VERSION,
+    mode: "demo",
+    label: DEMO_LABEL,
+    seededAt: now.toISOString(),
+    timeZone,
+    currentUserId: id.riya,
+    profiles: [
+      {
+        id: id.riya,
+        displayName: "Riya",
+        ...common,
+        subjects,
+        skills: [
+          { id: "frontend", name: "Frontend", level: 4 },
+          { id: "design", name: "UI design", level: 4 },
+          { id: "python", name: "Python", level: 3 },
+        ],
+        interests: ["Product design", "Robotics"],
+      },
+      {
+        id: id.aarav,
+        displayName: "Aarav",
+        ...common,
+        subjects,
+        skills: [
+          { id: "backend", name: "Backend", level: 5 },
+          { id: "python", name: "Python", level: 4 },
+          { id: "frontend", name: "Frontend", level: 2 },
+        ],
+        interests: ["Data", "Chess"],
+      },
+      {
+        id: id.nisha,
+        displayName: "Nisha",
+        ...common,
+        subjects,
+        skills: [
+          { id: "research", name: "Research", level: 4 },
+          { id: "writing", name: "Writing", level: 5 },
+          { id: "presentation", name: "Presentation", level: 3 },
+        ],
+        interests: ["Debate", "Biology"],
+      },
+      {
+        id: id.kabir,
+        displayName: "Kabir",
+        ...common,
+        subjects,
+        skills: [
+          { id: "presentation", name: "Presentation", level: 4 },
+          { id: "management", name: "Management", level: 4 },
+        ],
+        interests: ["Public speaking"],
+      },
+      {
+        id: id.dev,
+        displayName: "Dev",
+        ...common,
+        subjects,
+        skills: [
+          { id: "electronics", name: "Electronics", level: 4 },
+          { id: "python", name: "Python", level: 2 },
+        ],
+        interests: ["Circuits"],
+      },
+      {
+        id: id.teacher,
+        displayName: "Ms. Mehta (demo teacher)",
+        timezone: timeZone,
+        schoolId: id.school,
+        subjects: ["Physics"],
+        skills: [],
+        interests: [],
+      },
+    ],
+    privateProfiles: [
+      { profileId: id.riya, ageBand: "16_17", goals: "Explore product design (sample)", contactVisibility: "nobody" },
+      { profileId: id.aarav, contactVisibility: "nobody" },
+      { profileId: id.nisha, contactVisibility: "nobody" },
+      { profileId: id.kabir, contactVisibility: "nobody" },
+      { profileId: id.dev, contactVisibility: "nobody" },
+    ],
+    subjects: subjects.map((name) => ({ id: `subj-${name.toLowerCase().replace(/\s+/g, "-")}`, ownerId: id.riya, name })),
+    chapters: [
+      { id: "ch-phy-units", subjectId: "subj-physics", title: "Units and measurement", status: "done" },
+      { id: "ch-phy-line", subjectId: "subj-physics", title: "Motion in a straight line", status: "done" },
+      { id: "ch-phy-plane", subjectId: "subj-physics", title: "Motion in a plane", status: "in_progress" },
+      { id: "ch-phy-laws", subjectId: "subj-physics", title: "Laws of motion", status: "todo" },
+      { id: "ch-chem-basic", subjectId: "subj-chemistry", title: "Some basic concepts of chemistry", status: "done" },
+      { id: "ch-chem-atom", subjectId: "subj-chemistry", title: "Structure of atom", status: "todo" },
+    ],
+    exams: [
+      {
+        id: "exam-physics-unit",
+        ownerId: id.riya,
+        subjectId: "subj-physics",
+        title: "Physics unit test",
+        dueAt: at(5, 10),
+        verification: "confirmed",
+        status: "scheduled",
+        sourceAnnouncementId: id.announcementPhysicsTest,
+      },
+      {
+        id: "exam-chem-practical",
+        ownerId: id.riya,
+        subjectId: "subj-chemistry",
+        title: "Chemistry practical",
+        dueAt: at(4, 11),
+        verification: "tentative",
+        status: "scheduled",
+        sourceAnnouncementId: id.announcementChemPractical,
+      },
+      {
+        id: "exam-nisha-chem",
+        ownerId: id.nisha,
+        subjectId: "subj-chemistry",
+        title: "Chemistry exam",
+        dueAt: at(1, 9),
+        verification: "confirmed",
+        status: "scheduled",
+      },
+    ],
+    classrooms: [
+      { id: id.classroom, name: "Class 11 Science · Section A (sample)", classLevel: 11, stream: "Science", section: "A", subjects },
+    ],
+    classroomMembers: [
+      { id: "cm-teacher", classroomId: id.classroom, profileId: id.teacher, role: "teacher" },
+      ...[id.riya, id.aarav, id.nisha, id.kabir, id.dev].map((p) => ({
+        id: `cm-${p}`,
+        classroomId: id.classroom,
+        profileId: p,
+        role: "student" as const,
+      })),
+    ],
+    teams: [
+      {
+        id: id.physicsTeam,
+        projectId: id.physicsProject,
+        name: "Physics Project",
+        purpose: "Pendulum experiment: prototype, data analysis and a short presentation (sample)",
+        dueAt: at(3, 20),
+        scope: "classroom",
+        classroomId: id.classroom,
+        revision: 1,
+      },
+      {
+        id: id.impossibleTeam,
+        projectId: id.impossibleProject,
+        name: "Sensor circuit model",
+        purpose: "Sample of an impossible plan: the only qualified member has no free time",
+        dueAt: at(2, 20),
+        scope: "private",
+        revision: 1,
+      },
+    ],
+    teamMembers: [
+      { id: "tm-physics-riya", teamId: id.physicsTeam, profileId: id.riya, role: "owner", joinedAt: ago(2 * 24 * 60) },
+      { id: "tm-physics-aarav", teamId: id.physicsTeam, profileId: id.aarav, role: "member", joinedAt: ago(2 * 24 * 60) },
+      { id: "tm-physics-nisha", teamId: id.physicsTeam, profileId: id.nisha, role: "member", joinedAt: ago(2 * 24 * 60) },
+      { id: "tm-circuit-riya", teamId: id.impossibleTeam, profileId: id.riya, role: "owner", joinedAt: ago(24 * 60) },
+      { id: "tm-circuit-dev", teamId: id.impossibleTeam, profileId: id.dev, role: "member", joinedAt: ago(24 * 60) },
+    ],
+    invitations: [
+      {
+        id: id.kabirInvitation,
+        teamId: id.physicsTeam,
+        senderId: id.riya,
+        recipientId: id.kabir,
+        purpose: "Presentation and coordination",
+        createdAt: invitationCreated,
+        expiresAt: toIso(Date.parse(invitationCreated) + INVITATION_TTL_MS),
+        status: "pending",
+      },
+    ],
+    tasks: [
+      {
+        id: id.taskPrototype,
+        projectId: id.physicsProject,
+        title: "Build the pendulum timer prototype",
+        durationMinutes: 90,
+        dueAt: at(2, 21),
+        priority: 3,
+        requiredSkills: [{ skillId: "frontend", minimum: 3 }],
+        dependencyIds: [],
+        status: "todo",
+      },
+      {
+        id: id.taskData,
+        projectId: id.physicsProject,
+        title: "Process the experiment data",
+        durationMinutes: 90,
+        dueAt: at(2, 21),
+        priority: 2,
+        requiredSkills: [{ skillId: "python", minimum: 3 }],
+        dependencyIds: [],
+        status: "todo",
+      },
+      {
+        id: id.taskResearch,
+        projectId: id.physicsProject,
+        title: "Research and background notes",
+        durationMinutes: 60,
+        dueAt: at(2, 21),
+        priority: 2,
+        requiredSkills: [{ skillId: "research", minimum: 3 }],
+        dependencyIds: [],
+        status: "todo",
+      },
+      {
+        id: id.taskSlides,
+        projectId: id.physicsProject,
+        title: "Prepare the slides",
+        durationMinutes: 60,
+        dueAt: at(3, 18),
+        priority: 2,
+        requiredSkills: [{ skillId: "presentation", minimum: 3 }],
+        dependencyIds: [id.taskResearch],
+        status: "todo",
+      },
+      {
+        id: id.taskReview,
+        projectId: id.physicsProject,
+        title: "Final review",
+        durationMinutes: 30,
+        dueAt: at(3, 20),
+        priority: 3,
+        requiredSkills: [],
+        dependencyIds: [id.taskPrototype, id.taskSlides],
+        status: "todo",
+      },
+      {
+        id: id.taskCircuit,
+        projectId: id.impossibleProject,
+        title: "Wire the sensor circuit",
+        durationMinutes: 60,
+        dueAt: at(2, 20),
+        priority: 3,
+        requiredSkills: [{ skillId: "electronics", minimum: 4 }],
+        dependencyIds: [],
+        status: "todo",
+      },
+    ],
+    // Current manual (non-locked) plan. Riya holds two 90-minute tasks with 90 minutes free: intentional overload.
+    assignments: [
+      { taskId: id.taskPrototype, memberId: id.riya, start: at(1, 18), end: at(1, 19, 30), locked: false, reasonCodes: ["MANUAL"] },
+      { taskId: id.taskData, memberId: id.riya, start: at(1, 19, 30), end: at(1, 21), locked: false, reasonCodes: ["MANUAL"] },
+      { taskId: id.taskResearch, memberId: id.nisha, start: at(1, 19), end: at(1, 20), locked: false, reasonCodes: ["MANUAL"] },
+    ],
+    personalTasks: [
+      {
+        id: "ptask-plane-summary",
+        ownerId: id.riya,
+        title: "Read the summary of Motion in a plane",
+        dueAt: at(0, 21),
+        durationMinutes: 30,
+        subjectId: "subj-physics",
+        priority: 2,
+        status: "todo",
+      },
+      {
+        id: "ptask-laws-exercises",
+        ownerId: id.riya,
+        title: "Laws of motion exercises",
+        dueAt: at(2, 20),
+        durationMinutes: 45,
+        subjectId: "subj-physics",
+        priority: 2,
+        status: "todo",
+      },
+      {
+        id: "ptask-english-essay",
+        ownerId: id.riya,
+        title: "English essay draft",
+        dueAt: at(3, 22),
+        durationMinutes: 60,
+        subjectId: "subj-english",
+        priority: 1,
+        status: "todo",
+      },
+      {
+        id: "ptask-atom-revision",
+        ownerId: id.riya,
+        title: "Revise Structure of atom notes",
+        priority: 2,
+        subjectId: "subj-chemistry",
+        status: "done",
+        completedAt: ago(24 * 60),
+      },
+    ],
+    // Raw project availability equals each pupil's stated project time; blocked commitments sit beside it.
+    availability: [
+      { id: "av-riya-d1", memberId: id.riya, start: at(1, 18), end: at(1, 19, 30) },
+      { id: "av-aarav-d1", memberId: id.aarav, start: at(1, 19), end: at(1, 21) },
+      { id: "av-nisha-d1", memberId: id.nisha, start: at(1, 19), end: at(1, 20) },
+      { id: "av-kabir-d2", memberId: id.kabir, start: at(2, 17), end: at(2, 19) },
+    ],
+    routines: [],
+    commitments: [
+      { id: "cmt-riya-school", ownerId: id.riya, kind: "school", label: "School", start: at(1, 8), end: at(1, 14), blocking: true },
+      { id: "cmt-riya-study", ownerId: id.riya, kind: "study", label: "Physics self-study", start: at(1, 16, 30), end: at(1, 18), blocking: true },
+      {
+        id: "cmt-riya-physics-test",
+        ownerId: id.riya,
+        kind: "exam",
+        label: "Physics unit test",
+        start: at(5, 10),
+        end: at(5, 11),
+        blocking: true,
+        sourceAnnouncementId: id.announcementPhysicsTest,
+      },
+      { id: "cmt-aarav-school", ownerId: id.aarav, kind: "school", label: "School", start: at(1, 8), end: at(1, 14), blocking: true },
+      { id: "cmt-aarav-tuition", ownerId: id.aarav, kind: "tuition", label: "Maths tuition", start: at(1, 17), end: at(1, 19), blocking: true },
+      { id: "cmt-nisha-exam", ownerId: id.nisha, kind: "exam", label: "Chemistry exam", start: at(1, 9), end: at(1, 12), blocking: true },
+      { id: "cmt-kabir-school", ownerId: id.kabir, kind: "school", label: "School", start: at(2, 8), end: at(2, 14), blocking: true },
+    ],
+    announcements: [
+      {
+        id: id.announcementPhysicsTest,
+        classroomId: id.classroom,
+        authorId: id.teacher,
+        kind: "exam",
+        title: "Physics unit test: Laws of motion",
+        eventAt: at(5, 10),
+        verification: "teacher_confirmed",
+        status: "active",
+        sourceNote: "Sample announcement posted by the demo teacher",
+        createdAt: ago(26 * 60),
+        updatedAt: ago(26 * 60),
+      },
+      {
+        id: id.announcementChemPractical,
+        classroomId: id.classroom,
+        authorId: id.aarav,
+        kind: "practical",
+        title: "Chemistry practical",
+        eventAt: at(4, 11),
+        verification: "student_submitted",
+        status: "active",
+        sourceNote: "Mentioned in class; the date is tentative until the teacher confirms it",
+        createdAt: ago(3 * 60),
+        updatedAt: ago(3 * 60),
+      },
+    ],
+    events: [],
+    notes: [
+      {
+        id: id.noteFirst,
+        ownerId: id.riya,
+        title: "Project ideas",
+        body: "Pendulum timer: use the phone camera frame rate? Ask Aarav about cleaning the data.",
+        updatedAt: ago(5 * 60),
+      },
+      {
+        id: "note-lab-readings",
+        ownerId: id.riya,
+        title: "Lab readings",
+        body: "Trial 1: 20 oscillations in 28.4 s. Trial 2: 28.6 s. Repeat with a longer string.",
+        updatedAt: ago(25 * 60),
+      },
+    ],
+    opportunities: [
+      {
+        id: "opp-sample-hackathon",
+        ownerId: id.riya,
+        title: "School robotics hackathon (sample)",
+        kind: "hackathon",
+        sourceUrl: "https://example.org/sample-hackathon",
+        verification: "unverified",
+        mode: "unknown",
+        eligibility: "Class 11–12 (sample entry; check the official rules)",
+        registrationDeadline: at(10, 23, 59),
+        status: "saved",
+        sample: true,
+      },
+    ],
+    notifications: [
+      {
+        id: "ntf-chem-practical",
+        recipientId: id.riya,
+        eventType: "announcement_added",
+        eventKey: `announcement_added:${id.announcementChemPractical}`,
+        entityId: id.announcementChemPractical,
+        message: "Aarav posted a tentative Chemistry practical date",
+        createdAt: ago(3 * 60),
+      },
+    ],
+    widgets: [
+      { widgetId: "w-today", type: "today_plan", order: 0, gridSpan: 1, collapsed: false, settings: {} },
+      { widgetId: "w-deadline", type: "nearest_deadline", order: 1, gridSpan: 1, collapsed: false, settings: {} },
+      { widgetId: "w-team", type: "team_workload", order: 2, gridSpan: 2, collapsed: false, settings: { teamId: id.physicsTeam } },
+      { widgetId: "w-notes", type: "notes", order: 3, gridSpan: 1, collapsed: false, settings: {} },
+    ],
+    bopsSettings: {
+      color: "ink",
+      accessory: "none",
+      size: "medium",
+      tone: "calm",
+      motion: "full",
+      voiceEnabled: false,
+      position: { x: 1, y: 1 },
+      minimized: false,
+    },
+    timers: [],
+    reminders: [],
+    // Sample conversations: part of the labelled demo, never delivered to anyone.
+    messages: [
+      { id: "msg-sample-1", scope: "team", scopeId: id.physicsTeam, authorId: id.nisha, body: "I found two good sources on pendulum damping. Adding them to the research task.", createdAt: ago(26 * 60) },
+      { id: "msg-sample-2", scope: "team", scopeId: id.physicsTeam, authorId: id.aarav, body: "I can clean the data once we have the readings. Free most evenings after 7.", createdAt: ago(25 * 60) },
+      { id: "msg-sample-3", scope: "team", scopeId: id.physicsTeam, authorId: id.riya, body: "Great. I'll start the prototype tomorrow evening.", createdAt: ago(24 * 60 + 40) },
+      { id: "msg-sample-4", scope: "task", scopeId: id.taskResearch, authorId: id.riya, body: "Please note the page numbers so we can cite them in the report.", createdAt: ago(20 * 60) },
+      { id: "msg-sample-5", scope: "direct", scopeId: "dm-member-aarav-member-riya", authorId: id.aarav, body: "Can we swap the slides task? I have a test on Tuesday.", createdAt: ago(90) },
+    ],
+    directThreads: [{ id: "dm-member-aarav-member-riya", memberIds: [id.aarav, id.riya], createdAt: ago(90), readAt: { [id.aarav]: ago(90) } }],
+    teamNotes: [
+      {
+        id: "tnote-sample-method",
+        teamId: id.physicsTeam,
+        title: "Method",
+        body: "1. Fix the string length at 50 cm.\n2. Record 10 swings, three times each.\n3. Repeat at 70 cm and 90 cm.",
+        createdById: id.nisha,
+        updatedById: id.riya,
+        createdAt: ago(30 * 60),
+        updatedAt: ago(22 * 60),
+      },
+    ],
+    ideas: [
+      { id: "idea-sample-slowmo", teamId: id.physicsTeam, authorId: id.aarav, title: "Use a phone slow-motion video to time the swings", detail: "More precise than a stopwatch.", status: "open", votes: [id.aarav, id.nisha], createdAt: ago(28 * 60) },
+      { id: "idea-sample-graph", teamId: id.physicsTeam, authorId: id.riya, title: "Plot period against the square root of length", status: "adopted", votes: [id.riya], createdAt: ago(27 * 60) },
+    ],
+  };
+}

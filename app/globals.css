@@ -1,0 +1,651 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens: docs/DESIGN_SYSTEM.md. Components read these variables only. */
+:root,
+[data-theme="light"] {
+  --tn-app: #f5f5f5;
+  --tn-canvas: #fafafa;
+  --tn-surface: #ffffff;
+  --tn-text: #101010;
+  --tn-muted: #666666;
+  --tn-border: #d4d4d4;
+  --tn-dot: #c4c4c4;
+  --tn-focus: #101010;
+  --tn-success: #286247;
+  --tn-warning: #8a5a13;
+  --tn-risk: #9c3434;
+  /* Titanium silver: the one accent. Rules, selection fills, sketch marks and the BOPS body. */
+  --tn-silver: #a7adb8;
+  --tn-silver-soft: #e6e8ec;
+  --tn-paper-rule: rgb(16 16 16 / 0.07);
+  /* Workspace pattern: 1.5px dots on a 30px pitch, with faint 0.5px strokes midway between neighbours that
+     fade out at both ends and stop well short of the dots (no connected squares). ~10% ink. */
+  --tn-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cdefs%3E%3ClinearGradient id='i' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23101010' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23101010' stop-opacity='.1'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23101010' stop-opacity='.1'/%3E%3Cstop offset='1' stop-color='%23101010' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='iv' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23101010' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23101010' stop-opacity='.1'/%3E%3C/linearGradient%3E%3ClinearGradient id='ov' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23101010' stop-opacity='.1'/%3E%3Cstop offset='1' stop-color='%23101010' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='15' cy='15' r='.75' fill='%23c4c4c4'/%3E%3Crect x='22' y='14.75' width='8' height='.5' fill='url(%23i)'/%3E%3Crect x='0' y='14.75' width='8' height='.5' fill='url(%23o)'/%3E%3Crect x='14.75' y='22' width='.5' height='8' fill='url(%23iv)'/%3E%3Crect x='14.75' y='0' width='.5' height='8' fill='url(%23ov)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --tn-app: #080808;
+  --tn-canvas: #101010;
+  --tn-surface: #141414;
+  --tn-text: #f5f5f5;
+  --tn-muted: #a7adb8;
+  --tn-border: #333333;
+  --tn-dot: #373737;
+  --tn-focus: #f5f5f5;
+  --tn-success: #89cba9;
+  --tn-warning: #e2b66f;
+  --tn-risk: #f0a3a3;
+  --tn-silver: #8e949e;
+  --tn-silver-soft: #23252a;
+  --tn-paper-rule: rgb(245 245 245 / 0.06);
+  --tn-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='30'%3E%3Cdefs%3E%3ClinearGradient id='i' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23f5f5f5' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23f5f5f5' stop-opacity='.08'/%3E%3C/linearGradient%3E%3ClinearGradient id='o' x1='0' x2='1'%3E%3Cstop offset='0' stop-color='%23f5f5f5' stop-opacity='.08'/%3E%3Cstop offset='1' stop-color='%23f5f5f5' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='iv' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f5f5f5' stop-opacity='0'/%3E%3Cstop offset='1' stop-color='%23f5f5f5' stop-opacity='.08'/%3E%3C/linearGradient%3E%3ClinearGradient id='ov' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f5f5f5' stop-opacity='.08'/%3E%3Cstop offset='1' stop-color='%23f5f5f5' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='15' cy='15' r='.75' fill='%23373737'/%3E%3Crect x='22' y='14.75' width='8' height='.5' fill='url(%23i)'/%3E%3Crect x='0' y='14.75' width='8' height='.5' fill='url(%23o)'/%3E%3Crect x='14.75' y='22' width='.5' height='8' fill='url(%23iv)'/%3E%3Crect x='14.75' y='0' width='.5' height='8' fill='url(%23ov)'/%3E%3C/svg%3E");
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-app: var(--tn-app);
+  --color-canvas: var(--tn-canvas);
+  --color-surface: var(--tn-surface);
+  --color-ink: var(--tn-text);
+  --color-muted: var(--tn-muted);
+  --color-line: var(--tn-border);
+  --color-dot: var(--tn-dot);
+  --color-focus: var(--tn-focus);
+  --color-success: var(--tn-success);
+  --color-warning: var(--tn-warning);
+  --color-risk: var(--tn-risk);
+  --color-silver: var(--tn-silver);
+  --color-silver-soft: var(--tn-silver-soft);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --shadow-hard: 2px 2px 0 0 var(--tn-text);
+  --shadow-hard-lg: 3px 3px 0 0 var(--tn-text);
+}
+
+html {
+  background: var(--tn-app);
+  color: var(--tn-text);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Editable workspace canvas only: not behind forms or dense tables. */
+.tn-canvas {
+  background-color: var(--tn-canvas);
+  background-image: var(--tn-grid);
+  background-size: 30px 30px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tn-focus);
+  outline-offset: 2px;
+}
+
+/* Mobile form text stays at 16px so iOS does not zoom on focus. */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+
+/* Notebook paper: faint ruled lines for writing surfaces (notes widget, note editor). */
+.tn-ruled {
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 27px, var(--tn-paper-rule) 27px, var(--tn-paper-rule) 28px);
+  background-position: 0 6px;
+  line-height: 28px;
+}
+
+/* Hand-drawn marks: stroke draws in once. Static when motion is reduced. */
+.tn-sketch path {
+  stroke-dasharray: var(--len, 400);
+  stroke-dashoffset: 0;
+}
+.tn-sketch-draw path {
+  animation: tn-draw 700ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+}
+@keyframes tn-draw {
+  from {
+    stroke-dashoffset: var(--len, 400);
+  }
+}
+
+/* Pixel-grid reveal: cells flip from ink to paper on a staggered delay set inline. */
+.tn-pixel {
+  animation: tn-pixel 520ms steps(1, end) both;
+}
+@keyframes tn-pixel {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes tn-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+}
+.tn-pop {
+  animation: tn-pop 180ms ease-out both;
+}
+
+@keyframes tn-dot {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  40% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+@keyframes tn-float {
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes tn-listen {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-sketch-draw path {
+    animation: none !important;
+  }
+  /* Reveal cells are covers: without their animation they must not exist, or they would hide the content. */
+  .tn-pixel {
+    display: none !important;
+  }
+}
+
+[data-motion="reduced"] .tn-motion,
+[data-motion="static"] .tn-motion {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Coverflow (People). Transforms come from inline style; only timing lives here. */
+.tn-coverflow-item {
+  transform-style: preserve-3d;
+  transition: transform 420ms cubic-bezier(0.2, 0.8, 0.2, 1), opacity 300ms ease;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn-coverflow-item { transition: none; }
+}
+
+/* Opening screen: faint dot grid with a few faded, disconnected guide lines. */
+.tn-opening-grid {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgb(255 255 255 / 0.11) 1px, transparent 1.4px),
+    linear-gradient(90deg, transparent 0 18%, rgb(255 255 255 / 0.07) 18% 46%, transparent 46%),
+    linear-gradient(90deg, transparent 0 58%, rgb(255 255 255 / 0.05) 58% 83%, transparent 83%),
+    linear-gradient(0deg, transparent 0 30%, rgb(255 255 255 / 0.05) 30% 62%, transparent 62%);
+  background-size: 24px 24px, 100% 1px, 100% 1px, 1px 100%;
+  background-position: 0 0, 0 22%, 0 81%, 88% 0;
+  background-repeat: repeat, no-repeat, no-repeat, no-repeat;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%);
+}
+
+/* Onboarding pixel wipe */
+.tn-pixel-cell {
+  opacity: 0;
+  transform: scale(0.6);
+  animation: tn-pixel-in 160ms steps(3, end) forwards;
+}
+@keyframes tn-pixel-in {
+  to { opacity: 1; transform: scale(1.02); }
+}
+
+/* Light paper with a faint dot grid (onboarding). */
+.tn-paper {
+  background-image: radial-gradient(circle at 1px 1px, rgb(16 16 16 / 0.09) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+
+/* Theme switch: pixel wipe in the next theme's canvas colour (features/workspace/themeWipe.ts). */
+.tn-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  display: grid;
+  pointer-events: none;
+}
+.tn-wipe-cell {
+  background: var(--tn-canvas);
+  opacity: 0;
+  transform: scale(0.5);
+  animation: tn-wipe-in 90ms steps(3, end) forwards;
+}
+@keyframes tn-wipe-in {
+  to { opacity: 1; transform: scale(1.04); }
+}
+.tn-wipe-out {
+  animation: tn-wipe-out 160ms steps(4, end) forwards;
+}
+@keyframes tn-wipe-out {
+  to { opacity: 0; }
+}
+
+/* Widget desk drag and drop. The ghost follows the pointer; the slot shows where it lands. */
+.tn-drag-ghost {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  max-width: 18rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid var(--tn-text);
+  border-radius: 0.875rem;
+  background: var(--tn-surface);
+  color: var(--tn-text);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  box-shadow: 3px 3px 0 0 var(--tn-text);
+  will-change: transform;
+}
+html.tn-dragging,
+html.tn-dragging * {
+  user-select: none;
+  cursor: grabbing !important;
+}
+.tn-drop-slot {
+  border: 1.5px dashed var(--tn-text);
+  background-color: var(--tn-canvas);
+  background-image: radial-gradient(var(--tn-dot) 1px, transparent 1.2px);
+  background-size: 12px 12px;
+  opacity: 0.85;
+}
+.tn-widget-lifted {
+  opacity: 0.35;
+  filter: grayscale(1);
+}
+.tn-lib-item {
+  transition: border-color 140ms ease, transform 140ms ease;
+}
+.tn-lib-item:not(:disabled):hover {
+  transform: translateY(-1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn-lib-item {
+    transition: none;
+  }
+  .tn-lib-item:not(:disabled):hover {
+    transform: none;
+  }
+}
+/* Desk grid: 8px rows with no row gap. Each widget spans as many rows as it is tall (its 16px bottom margin
+   is the gap), so short widgets pack under each other instead of leaving holes. */
+.tn-desk {
+  grid-auto-rows: 8px;
+  row-gap: 0;
+}
+/* Conversation and tab panel entrances: a short settle, answering the person's own action. */
+.tn-msg-in {
+  animation: tn-msg-in 220ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tn-msg-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.tn-tab-in {
+  animation: tn-tab-in 200ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes tn-tab-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn-msg-in,
+  .tn-tab-in {
+    animation: none;
+  }
+}
+
+/* ---------- Motion layer ----------
+   One orchestrated moment per page: the title settles in letter by letter, the underline draws after it, and the
+   page's sections rise in order. Everything else moves only in answer to the person (drag, open, switch, send).
+   Fill mode is "backwards" so no transform lingers after an entrance (it would trap fixed and sticky children). */
+.tn-type-char {
+  display: inline-block;
+  animation: tn-type 520ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes tn-type {
+  from {
+    opacity: 0;
+    transform: translateY(0.32em) rotate(2deg);
+    filter: blur(3px);
+  }
+}
+.tn-sketch-late.tn-sketch-draw path {
+  animation-delay: 260ms;
+  animation-fill-mode: backwards;
+}
+
+.tn-page > * > * {
+  animation: tn-rise 480ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.tn-page > * > *:nth-child(2) { animation-delay: 50ms; }
+.tn-page > * > *:nth-child(3) { animation-delay: 100ms; }
+.tn-page > * > *:nth-child(4) { animation-delay: 150ms; }
+.tn-page > * > *:nth-child(5) { animation-delay: 200ms; }
+.tn-page > * > *:nth-child(n + 6) { animation-delay: 240ms; }
+@keyframes tn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* Sliding indicator behind the active navigation item: it morphs from the old item to the new one. */
+.tn-nav-indicator {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  border: 1px solid var(--tn-text);
+  border-radius: 0.375rem;
+  background: var(--tn-surface);
+  box-shadow: 2px 2px 0 0 var(--tn-text);
+  transition:
+    transform 340ms cubic-bezier(0.3, 1.3, 0.5, 1),
+    width 340ms cubic-bezier(0.3, 1.3, 0.5, 1),
+    height 340ms cubic-bezier(0.3, 1.3, 0.5, 1),
+    opacity 160ms ease;
+}
+.tn-nav-indicator-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--tn-text);
+  pointer-events: none;
+  transition: transform 340ms cubic-bezier(0.3, 1.3, 0.5, 1), width 340ms cubic-bezier(0.3, 1.3, 0.5, 1), opacity 160ms ease;
+}
+
+/* Dialogs rise in; the backdrop fades. */
+dialog[open] {
+  animation: tn-dialog-in 240ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+dialog[open]::backdrop {
+  animation: tn-fade-in 200ms ease-out;
+}
+@keyframes tn-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+@keyframes tn-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Onboarding steps slide in the direction of travel. */
+.tn-step-next {
+  animation: tn-step-next 360ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.tn-step-back {
+  animation: tn-step-back 360ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes tn-step-next {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+}
+@keyframes tn-step-back {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tn-type-char,
+  .tn-page > * > *,
+  dialog[open],
+  dialog[open]::backdrop,
+  .tn-step-next,
+  .tn-step-back {
+    animation: none !important;
+  }
+  .tn-nav-indicator,
+  .tn-nav-indicator-bar {
+    transition: none;
+  }
+}
+/* The mobile menu drawer slides in from the edge it is attached to. */
+dialog[aria-label="Menu"][open] {
+  animation: tn-drawer-in 280ms cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+@keyframes tn-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog[aria-label="Menu"][open] {
+    animation: none;
+  }
+}
+/* Counters pop when their number changes; workload bars glide between values (preview, apply, edits). */
+.tn-badge {
+  animation: tn-badge 320ms cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+@keyframes tn-badge {
+  from {
+    transform: scale(0.4);
+  }
+}
+.tn-bar {
+  transition: width 520ms cubic-bezier(0.2, 0.8, 0.2, 1), left 520ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tn-bar-grow {
+  animation: tn-bar-grow 700ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  transform-origin: left center;
+}
+@keyframes tn-bar-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn-badge,
+  .tn-bar-grow {
+    animation: none;
+  }
+  .tn-bar {
+    transition: none;
+  }
+}
+
+/* BOPS: springs to the nearest safe corner on release, and its reply bubble grows out of it. */
+.tn-bops {
+  transition:
+    transform 420ms cubic-bezier(0.3, 1.22, 0.45, 1),
+    opacity 200ms ease;
+}
+.tn-bubble {
+  transform-origin: var(--ox, 50%) var(--oy, 100%);
+  animation: tn-bubble-in 380ms cubic-bezier(0.25, 1.25, 0.45, 1) backwards;
+}
+.tn-bubble-out {
+  animation: tn-bubble-out 200ms cubic-bezier(0.5, 0, 0.75, 0) forwards;
+  pointer-events: none;
+}
+@keyframes tn-bubble-in {
+  from {
+    opacity: 0;
+    transform: scale(0.18);
+    border-radius: 999px;
+    filter: blur(2px);
+  }
+  55% {
+    opacity: 1;
+    filter: none;
+  }
+}
+@keyframes tn-bubble-out {
+  to {
+    opacity: 0;
+    transform: scale(0.2);
+    border-radius: 999px;
+  }
+}
+.tn-bubble-tail {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: var(--tn-surface);
+  border: 1px solid var(--tn-text);
+  transform: rotate(45deg);
+  border-radius: 3px;
+}
+.tn-bubble-tail.top {
+  top: -8px;
+  border-right: 0;
+  border-bottom: 0;
+}
+.tn-bubble-tail.bottom {
+  bottom: -8px;
+  border-left: 0;
+  border-top: 0;
+}
+/* Press and hold: a ring fills around BOPS before the microphone opens. */
+.tn-hold-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 999px;
+  background: conic-gradient(var(--tn-text) calc(var(--p, 0) * 1turn), transparent 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  animation: tn-hold 280ms linear forwards;
+  pointer-events: none;
+}
+@property --p {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes tn-hold {
+  to {
+    --p: 1;
+  }
+}
+.tn-listen-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  border: 1.5px solid var(--tn-text);
+  animation: tn-listen 1.2s ease-out infinite;
+  pointer-events: none;
+}
+.tn-word {
+  display: inline-block;
+  white-space: pre;
+  animation: tn-word 260ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes tn-word {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+    filter: blur(2px);
+  }
+}
+.tn-dots {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 2px;
+}
+.tn-dots i {
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: currentColor;
+  animation: tn-dot 900ms ease-in-out infinite;
+}
+.tn-dots i:nth-child(2) {
+  animation-delay: 150ms;
+}
+.tn-dots i:nth-child(3) {
+  animation-delay: 300ms;
+}
+.tn-rec {
+  animation: tn-rec 1s ease-in-out infinite;
+}
+@keyframes tn-rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+.tn-fade-up {
+  animation: tn-fade-up 320ms 120ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes tn-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tn-bops {
+    transition: opacity 120ms ease;
+  }
+  .tn-bubble,
+  .tn-bubble-out,
+  .tn-word,
+  .tn-dots i,
+  .tn-rec,
+  .tn-fade-up,
+  .tn-listen-ring,
+  .tn-hold-ring {
+    animation: none;
+  }
+}

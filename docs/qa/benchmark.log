@@ -1,0 +1,13 @@
+
+> tanin@0.1.0 baseline
+> vitest run --config vitest.baseline.config.mts --maxWorkers=1
+
+
+ RUN  v5.1.2 /workspace/tanin
+
+
+ Test Files  2 passed (2)
+      Tests  2 passed (2)
+   Start at  17:12:02
+   Duration  4.86s (tests 91%, import 5%, transform 3%, worker 1%)
+

@@ -1,0 +1,16 @@
+
+> tanin@0.1.0 test
+> vitest run
+
+
+ RUN  v5.1.2 /workspace/tanin
+
+
+ Test Files  32 passed (32)
+      Tests  346 passed (346)
+   Start at  17:11:19
+   Duration  20.36s (tests 49%, import 33%, environment 12%, transform 4%, worker 2%)
+
+    Isolate  32 workers spawned · ~243ms startup each (spawn + environment, per file)
+             at least ~7.54s faster with isolate: false — reuses workers across files instead of one per file
+

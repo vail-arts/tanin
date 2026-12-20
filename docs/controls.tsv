@@ -1,0 +1,470 @@
+Source	Line	Element	Label or expression	Wiring
+app/not-found.tsx	9	Link	"/demo"	href
+app/not-found.tsx	12	Link	"/"	href
+features/bops/Bops.tsx	464	button	Show BOPS	onClick
+features/bops/Bops.tsx	496	button	{`BOPS companion. Press to open commands${settings.voiceEnabled ? ", hold to talk" : ""}. Drag to move; it settles in the nearest corner.`}	onPointerDown onPointerMove onPointerUp onPointerCancel onLostPointerCapture onKeyDown onContextMenu
+features/bops/Bops.tsx	541	div	"status"	review
+features/bops/Bops.tsx	545	button	{notice.eventType === "overload_detected" ? "Preview a rebalance" : "Open"}	onClick
+features/bops/Bops.tsx	558	button	Later	onClick
+features/bops/Bops.tsx	564	section	"BOPS"	onAnimationEnd
+features/bops/Bops.tsx	584	button	"Minimise BOPS"	onClick
+features/bops/Bops.tsx	587	button	"Close"	onClick
+features/bops/Bops.tsx	607	button	{a.label}{a.actionId === "open_external" ? : null}	onClick
+features/bops/Bops.tsx	630	button	{q.label}	onClick
+features/bops/Bops.tsx	636	form	Type a command setText(e.target.value)} placeholder={COMMAND_REGISTRY[Math.f	onSubmit
+features/bops/Bops.tsx	646	input	{COMMAND_REGISTRY[Math.floor((tick / 8000) % COMMAND_REGISTRY.length)]!.example}	onChange
+features/bops/Bops.tsx	657	button	"Hold to talk"	onPointerDown onPointerUp onPointerLeave onPointerCancel onBlur onKeyDown onKeyUp
+features/bops/Bops.tsx	674	button	"Send"	submit
+features/brand/marks.tsx	28	svg	{title}	review
+features/calendar/CalendarView.tsx	76	button	"Previous"	onClick
+features/calendar/CalendarView.tsx	79	button	Today	onClick
+features/calendar/CalendarView.tsx	82	button	"Next"	onClick
+features/calendar/CalendarView.tsx	88	div	"Calendar view"	review
+features/calendar/CalendarView.tsx	90	button	{v === "month" ? "Month" : v === "week" ? "Week" : "List"}	onClick
+features/calendar/CalendarView.tsx	95	button	Event	onClick
+features/calendar/CalendarView.tsx	105	input	setCats((s) => (s.includes(c) ? s.filter((x) => x !== c) : [...s, c]))} className="size-4 	onChange
+features/calendar/CalendarView.tsx	115	AddEvent		onDone
+features/calendar/CalendarView.tsx	119	MonthGrid	{byDay.get(selectedDay)?.length ? : Nothing on this day.}	onSelect
+features/calendar/CalendarView.tsx	187	div	"Month"	review
+features/calendar/CalendarView.tsx	189	span	"columnheader"	review
+features/calendar/CalendarView.tsx	200	button	{`${fmt(d, true)}${items.length ? `, ${items.length} item${items.length === 1 ? "" : "s"}` : ""}`}	onClick onKeyDown
+features/calendar/CalendarView.tsx	251	form	{(id) => setTitle(e.target.value)} required />}{(id) => setDate(e.target.value)} require	onSubmit
+features/calendar/CalendarView.tsx	252	TextInput	{id}	onChange
+features/calendar/CalendarView.tsx	253	TextInput	{id}	onChange
+features/calendar/CalendarView.tsx	254	TextInput	{id}	onChange
+features/calendar/CalendarView.tsx	257	Select	{id}	onChange
+features/calendar/CalendarView.tsx	263	input	setTentative(e.target.checked)} />The date is not confirmed yet	onChange
+features/calendar/CalendarView.tsx	266	button	Add to calendar	submit
+features/classroom/ClassroomView.tsx	32	Link	{route("home")}	href
+features/classroom/ClassroomView.tsx	65	button	Post	onClick
+features/classroom/ClassroomView.tsx	83	div	"Filter announcements"	review
+features/classroom/ClassroomView.tsx	91	button	{label}	onClick
+features/classroom/ClassroomView.tsx	117	a	{a.sourceUrl}	href
+features/classroom/ClassroomView.tsx	125	button	Confirm	onClick
+features/classroom/ClassroomView.tsx	129	button	Correct	onClick
+features/classroom/ClassroomView.tsx	130	button	Cancel it	onClick
+features/classroom/ClassroomView.tsx	142	PostDialog		onClose
+features/classroom/ClassroomView.tsx	143	CorrectDialog		onClose
+features/classroom/ClassroomView.tsx	179	Modal	"Post to the classroom"	onClose
+features/classroom/ClassroomView.tsx	185	button	Cancel	onClick
+features/classroom/ClassroomView.tsx	186	button	Post	submit
+features/classroom/ClassroomView.tsx	190	form	"post-ann"	onSubmit
+features/classroom/ClassroomView.tsx	196	Select	{id}	onChange
+features/classroom/ClassroomView.tsx	201	TextInput	{id}	onChange
+features/classroom/ClassroomView.tsx	202	TextInput	{id}	onChange
+features/classroom/ClassroomView.tsx	204	TextArea	{id}	onChange
+features/classroom/ClassroomView.tsx	206	TextInput	{id}	onChange
+features/classroom/ClassroomView.tsx	231	Modal	"Correct the announcement"	onClose
+features/classroom/ClassroomView.tsx	237	button	Cancel	onClick
+features/classroom/ClassroomView.tsx	238	button	Save and notify the class	submit
+features/classroom/ClassroomView.tsx	242	form	"correct-ann"	onSubmit
+features/classroom/ClassroomView.tsx	243	TextInput	{id}	onChange
+features/classroom/ClassroomView.tsx	244	TextInput	{id}	onChange
+features/collab/Conversation.tsx	89	ol	{label}	review
+features/collab/Conversation.tsx	104	div	"presentation"	review
+features/collab/Conversation.tsx	110	MessageRow	{newDay ? ( {formatDate(m.createdAt,	onEdit onCancel onSave onRemove
+features/collab/Conversation.tsx	140	form	Message (setDraft(e.target.value), autosize())} onKeyDown={(e) => { 	onSubmit
+features/collab/Conversation.tsx	145	textarea	{scope === "task" ? "Add a comment" : "Write a message"}	onChange onKeyDown
+features/collab/Conversation.tsx	159	button	"Send"	submit
+features/collab/Conversation.tsx	209	form	Edit message setText(e.target.value)} onKeyDown={(e) => e.key === "Escape" && onCancel()} 	onSubmit
+features/collab/Conversation.tsx	211	textarea	{`edit-${m.id}`}	onChange onKeyDown
+features/collab/Conversation.tsx	213	button	Save	submit
+features/collab/Conversation.tsx	214	button	Cancel	onClick
+features/collab/Conversation.tsx	228	button	Remove	onClick
+features/collab/Conversation.tsx	229	button	Keep	onClick
+features/collab/Conversation.tsx	233	button	"Edit message"	onClick
+features/collab/Conversation.tsx	236	button	"Remove message"	onClick
+features/collab/MessagesView.tsx	78	button	New message	onClick
+features/collab/MessagesView.tsx	87	button	{p.displayName}	onClick
+features/collab/MessagesView.tsx	103	button	{other?.displayName ?? "Former member"} {last ? {when(last.created	onClick
+features/collab/MessagesView.tsx	125	button	"Back to conversations"	onClick
+features/collab/MessagesView.tsx	139	Link	{route("people")}	href
+features/collab/TeamSpace.tsx	40	div	"Team space"	onKeyDown
+features/collab/TeamSpace.tsx	42	button	{`ts-tab-${t.key}`}	onClick
+features/collab/TeamSpace.tsx	64	div	{`ts-panel-${tab}`}	review
+features/collab/TeamSpace.tsx	94	button	New note	onClick
+features/collab/TeamSpace.tsx	98	button	{n.title}{formatDateTime(n.updatedAt, ws.timeZone)}	onClick
+features/collab/TeamSpace.tsx	105	NoteEditor		onError
+features/collab/TeamSpace.tsx	147	input	{`note-title-${note.id}`}	onChange
+features/collab/TeamSpace.tsx	152	textarea	{`note-body-${note.id}`}	onChange
+features/collab/TeamSpace.tsx	180	form	Share an idea setTitle(e.target.value)} placeholder="One line the team can vote on" classN	onSubmit
+features/collab/TeamSpace.tsx	182	input	"One line the team can vote on"	onChange
+features/collab/TeamSpace.tsx	184	textarea	"Details (optional)"	onChange
+features/collab/TeamSpace.tsx	185	button	Share idea	submit
+features/collab/TeamSpace.tsx	194	button	{`${voted ? "Remove your vote for" : "Vote for"} ${i.title}`}	onClick
+features/collab/TeamSpace.tsx	207	button	Adopt	onClick
+features/collab/TeamSpace.tsx	208	button	Park	onClick
+features/collab/TeamSpace.tsx	209	button	Reopen	onClick
+features/home/HomeView.tsx	102	WidgetBody		onSettings
+features/home/HomeView.tsx	126	WidgetFrame	{bodies[i]}	onMove onResize onToggle onRemove
+features/home/HomeView.tsx	158	AddWidgetMenu	{new Intl.DateTimeFormat("en-GB", { timeZone: tz, weekday: "long", day: "numeric", month: 	onAdd
+features/home/HomeView.tsx	165	button	Restore default widgets	onClick
+features/home/HomeView.tsx	174	button	Reset layout	onClick
+features/home/HomeView.tsx	207	button	Add widget	onClick
+features/home/HomeView.tsx	211	div	"add-widget"	onKeyDown
+features/home/HomeView.tsx	213	button	"menuitem"	onClick
+features/home/HomeView.tsx	380	button	{`Move ${title}. Drag, or use arrow keys.`}	onPointerDown onKeyDown
+features/home/HomeView.tsx	398	button	{widget.collapsed ? `Expand ${title}` : `Collapse ${title}`}	onClick
+features/home/HomeView.tsx	402	button	{`${title} options`}	onClick
+features/home/HomeView.tsx	406	div	"menu"	onKeyDown
+features/home/HomeView.tsx	407	button	"menuitem"	onClick
+features/home/HomeView.tsx	408	button	"menuitem"	onClick
+features/home/HomeView.tsx	411	button	"menuitemradio"	onClick
+features/home/HomeView.tsx	416	button	"menuitem"	onClick
+features/home/HomeView.tsx	418	button	"menuitem"	onClick
+features/home/HomeView.tsx	419	button	"menuitem"	onClick
+features/home/HomeView.tsx	430	span	"Drag to resize"	onPointerDown
+features/home/WidgetLibrary.tsx	45	button	{`Add ${WIDGET_TITLES[t]} to your desk`}	onPointerDown onKeyDown
+features/home/WidgetLibrary.tsx	72	button	{`Take ${WIDGET_TITLES[t]} off your desk`}	onClick
+features/home/WidgetLibrary.tsx	86	button	"Widgets"	onClick
+features/home/widgets.tsx	48	form	Add a task for today setTitle(e.target.value)} placeholder="Add a task for today" maxLengt	onSubmit
+features/home/widgets.tsx	50	TextInput	"Add a task for today"	onChange
+features/home/widgets.tsx	51	button	"Add task"	submit
+features/home/widgets.tsx	53	Link	{route("planner")}	href
+features/home/widgets.tsx	62	Link	{route("planner")}	href
+features/home/widgets.tsx	69	Link	{href}	href
+features/home/widgets.tsx	82	Link	{route("teams")}	href
+features/home/widgets.tsx	87	Select	"Team"	onChange
+features/home/widgets.tsx	95	Link	{route("team", teamId)}	href
+features/home/widgets.tsx	96	Link	{`${route("team", teamId)}?preview=1`}	href
+features/home/widgets.tsx	127	Select	"Note"	onChange
+features/home/widgets.tsx	131	button	"New note"	onClick
+features/home/widgets.tsx	136	TextArea	{`note-${widget.widgetId}`}	onChange onBlur
+features/home/widgets.tsx	150	Link	{route("planner")}	href
+features/home/widgets.tsx	172	Link	{route("planner")}	href
+features/home/widgets.tsx	178	div	{`${done} of ${total} chapters done`}	review
+features/home/widgets.tsx	206	Link	{route("calendar")}	href
+features/home/widgets.tsx	238	Link	{route("calendar")}	href
+features/home/widgets.tsx	267	button	Pause	onClick
+features/home/widgets.tsx	268	button	Resume	onClick
+features/home/widgets.tsx	269	button	Stop	onClick
+features/home/widgets.tsx	279	TextInput	Minutes setMinutes(e.target.value)} className="w-24 font-mono" />	onChange
+features/home/widgets.tsx	281	button	Start	onClick
+features/home/widgets.tsx	282	button	Stopwatch	onClick
+features/home/widgets.tsx	284	p	"alert"	review
+features/home/widgets.tsx	293	Link	{route("opportunities")}	href
+features/home/widgets.tsx	315	Link	{route(s)}	href
+features/home/widgets.tsx	320	a	{t.url}	href
+features/notifications/NotificationsView.tsx	49	div	"Categories"	review
+features/notifications/NotificationsView.tsx	51	button	"tab"	onClick
+features/notifications/NotificationsView.tsx	65	div	"Show"	review
+features/notifications/NotificationsView.tsx	67	button	{v ? `Unread ${inCat.filter((n) => !n.readAt).length}` : `All ${inCat.length}`}	onClick
+features/notifications/NotificationsView.tsx	73	button	Mark all as read	onClick
+features/notifications/NotificationsView.tsx	84	Item		onRead
+features/notifications/NotificationsView.tsx	123	button	Accept	onClick
+features/notifications/NotificationsView.tsx	124	button	Decline	onClick
+features/notifications/NotificationsView.tsx	127	Link	{link.href}	onClick
+features/notifications/NotificationsView.tsx	129	button	Mark as read	onClick
+features/onboarding/BopsIntro.tsx	121	button	Show me	onClick
+features/onboarding/BopsIntro.tsx	122	button	Skip to my desk	onClick
+features/onboarding/BopsIntro.tsx	131	button	{t.label}	onClick
+features/onboarding/BopsIntro.tsx	138	p	"status"	review
+features/onboarding/BopsIntro.tsx	146	button	Next	onClick
+features/onboarding/BopsIntro.tsx	155	button	{c}	onClick
+features/onboarding/BopsIntro.tsx	163	button	{WEAR_LABEL[a]}	onClick
+features/onboarding/BopsIntro.tsx	168	button	Go to my desk	onClick
+features/onboarding/Onboarding.tsx	140	PixelTransition		onDone
+features/onboarding/Onboarding.tsx	145	Link	"/"	href
+features/onboarding/Onboarding.tsx	146	Link	"/demo"	href
+features/onboarding/Onboarding.tsx	154	Link	"/app"	href
+features/onboarding/Onboarding.tsx	155	button	Set up a new one	onClick
+features/onboarding/Onboarding.tsx	183	form	{step === 0 ? : step === 1 ? : step === 2 ? : step === 3 ? : } {error || s	onSubmit
+features/onboarding/Onboarding.tsx	195	p	"alert"	review
+features/onboarding/Onboarding.tsx	198	button	Back	onClick
+features/onboarding/Onboarding.tsx	203	button	Skip	onClick
+features/onboarding/Onboarding.tsx	205	button	{step < STEPS.length - 1 ? "Continue" : saving ? "Creating…" : "Create my workspace"}	submit
+features/onboarding/WhatIf.tsx	32	summary	What if a teammate is away?	native
+features/onboarding/WhatIf.tsx	34	div	"Sample situation"	review
+features/onboarding/WhatIf.tsx	36	button	{key}	onClick
+features/onboarding/WhatIf.tsx	40	p	"status"	review
+features/onboarding/steps.tsx	35	div	{groupLabel}	review
+features/onboarding/steps.tsx	39	button	{on ? : null}{o}	onClick
+features/onboarding/steps.tsx	63	input	{placeholder}	onChange onKeyDown
+features/onboarding/steps.tsx	64	button	Add	onClick
+features/onboarding/steps.tsx	81	input	"ob-name"	onChange
+features/onboarding/steps.tsx	89	button	Class {c}	onClick
+features/onboarding/steps.tsx	97	select	"ob-stream"	onChange
+features/onboarding/steps.tsx	104	input	"A"	onChange
+features/onboarding/steps.tsx	109	select	"ob-tz"	onChange
+features/onboarding/steps.tsx	117	button	{l}	onClick
+features/onboarding/steps.tsx	146	Chips	Subjects you study set({ subjects: toggle(d.subjects, v), chapters: d.chapters.filter((c) 	onToggle
+features/onboarding/steps.tsx	147	AddOwn	"Another subject"	onAdd
+features/onboarding/steps.tsx	155	select	"ob-ch-subj"	onChange
+features/onboarding/steps.tsx	160	input	"Chapter name"	onChange onKeyDown
+features/onboarding/steps.tsx	161	button	Add	onClick
+features/onboarding/steps.tsx	169	input	set({ chapters: d.chapters.map((x, j) => (j === i ? { ...x, done: !x.done } : x)) })} />{c	onChange
+features/onboarding/steps.tsx	173	button	{`Remove ${c.title}`}	onClick
+features/onboarding/steps.tsx	197	Chips	Skills you can bring to a team set({ skills: [...d.skills, { name: v, level: 3 }] })} />	onToggle
+features/onboarding/steps.tsx	198	AddOwn	"Another skill"	onAdd
+features/onboarding/steps.tsx	207	span	{`${s.name} level`}	review
+features/onboarding/steps.tsx	209	button	{`Level ${n}`}	onClick
+features/onboarding/steps.tsx	221	Chips	Interests (optional) set({ interests: toggle(d.interests, v) })} /> set({ interests: [...d	onToggle
+features/onboarding/steps.tsx	222	AddOwn	"Another interest"	onAdd
+features/onboarding/steps.tsx	226	textarea	"ob-goals"	onChange
+features/onboarding/steps.tsx	237	div	{`${name} days`}	review
+features/onboarding/steps.tsx	241	button	{d}	onClick
+features/onboarding/steps.tsx	256	button	{`Remove ${name}`}	onClick
+features/onboarding/steps.tsx	258	WeekdayPicker	{children} onChange({ ...b, weekdays })} /> From onChange({ ...b,	onChange
+features/onboarding/steps.tsx	260	input	From onChange({ ...b, start: e.target.value })} />	onChange
+features/onboarding/steps.tsx	261	input	until onChange({ ...b, end: e.target.value })} />	onChange
+features/onboarding/steps.tsx	283	BlockRow	School	onChange onRemove
+features/onboarding/steps.tsx	288	button	Add school hours	onClick
+features/onboarding/steps.tsx	298	BlockRow	Type update(i, { kind: e.target.value as Commitment["kind"] })}> {Object.e	onChange onRemove
+features/onboarding/steps.tsx	300	select	{`cm-kind-${i}`}	onChange
+features/onboarding/steps.tsx	304	input	"Private label"	onChange
+features/onboarding/steps.tsx	309	button	Tuition	onClick
+features/onboarding/steps.tsx	310	button	Coaching	onClick
+features/onboarding/steps.tsx	311	button	Sports or practice	onClick
+features/onboarding/steps.tsx	312	button	Something else	onClick
+features/onboarding/steps.tsx	320	BlockRow	Free for projects	onChange onRemove
+features/onboarding/steps.tsx	326	button	Weekday evenings	onClick
+features/onboarding/steps.tsx	327	button	Weekend time	onClick
+features/onboarding/steps.tsx	328	button	Other	onClick
+features/onboarding/steps.tsx	332	input	set({ freeTimeLater: e.target.checked })} />I&apos;ll add this later Until then, teams can	onChange
+features/onboarding/steps.tsx	344	select	{`ex-s-${i}`}	onChange
+features/onboarding/steps.tsx	349	input	"Unit test"	onChange
+features/onboarding/steps.tsx	351	input	{`ex-d-${i}`}	onChange
+features/onboarding/steps.tsx	352	button	"Remove exam"	onClick
+features/onboarding/steps.tsx	358	button	Add an exam	onClick
+features/opening/OpeningScreen.tsx	42	Link	"/app"	href
+features/opening/OpeningScreen.tsx	46	Link	"/onboarding"	href
+features/opening/OpeningScreen.tsx	51	Link	"/demo"	href
+features/opportunities/OpportunitiesView.tsx	33	button	{adding ? "Close" : "Save one"}	onClick
+features/opportunities/OpportunitiesView.tsx	42	AddOpportunity		onDone
+features/opportunities/OpportunitiesView.tsx	77	button	{o.status === "saved" ? "I registered" : "Undo"}	onClick
+features/opportunities/OpportunitiesView.tsx	85	button	{`Delete ${o.title}`}	onClick
+features/opportunities/OpportunitiesView.tsx	111	a	{o.sourceUrl}	href
+features/opportunities/OpportunitiesView.tsx	156	form	{(id) => setTitle(e.target.value)} required />}{(id, d) => setUrl(e.target.value)} requi	onSubmit
+features/opportunities/OpportunitiesView.tsx	157	TextInput	{id}	onChange
+features/opportunities/OpportunitiesView.tsx	158	TextInput	"https://"	onChange
+features/opportunities/OpportunitiesView.tsx	161	Select	{id}	onChange
+features/opportunities/OpportunitiesView.tsx	168	Select	{id}	onChange
+features/opportunities/OpportunitiesView.tsx	176	TextInput	{id}	onChange
+features/opportunities/OpportunitiesView.tsx	177	TextInput	{id}	onChange
+features/opportunities/OpportunitiesView.tsx	179	button	Save	submit
+features/opportunities/OpportunitiesView.tsx	196	a	{t.url}	href
+features/people/Coverflow.tsx	65	div	"Classmates"	onKeyDown onPointerDown onPointerMove onPointerUp onPointerCancel
+features/people/Coverflow.tsx	88	li	{render(item, isActive)}	onClick
+features/people/Coverflow.tsx	111	button	"Previous classmate"	onClick
+features/people/Coverflow.tsx	118	button	"Next classmate"	onClick
+features/people/PeopleView.tsx	66	input	"For example: presentation"	onChange
+features/people/PeopleView.tsx	78	div	"Layout"	review
+features/people/PeopleView.tsx	80	button	{v === "browse" ? "Browse" : "List"}	onClick
+features/people/PeopleView.tsx	86	div	"Filter by skill"	review
+features/people/PeopleView.tsx	87	button	Any skill	onClick
+features/people/PeopleView.tsx	91	button	{s}	onClick
+features/people/PeopleView.tsx	105	p	"status"	review
+features/people/PeopleView.tsx	109	Coverflow		onIndex
+features/people/PeopleView.tsx	115	ProfileCard		onInvite
+features/people/PeopleView.tsx	127	button	Invite to a team	onClick
+features/people/PeopleView.tsx	131	Link	{`${route("messages")}?to=${encodeURIComponent(p.id)}`}	href
+features/people/PeopleView.tsx	141	InviteToTeam		onClose
+features/people/PeopleView.tsx	175	button	Invite to a team	onClick
+features/people/PeopleView.tsx	179	Link	{messageHref}	href
+features/people/PeopleView.tsx	201	Modal	{sent ? "Invitation sent" : `Invite ${person.displayName}`}	onClose
+features/people/PeopleView.tsx	207	button	Done	onClick
+features/people/PeopleView.tsx	210	button	Cancel	onClick
+features/people/PeopleView.tsx	211	button	Send invitation	onClick
+features/people/PeopleView.tsx	224	Select	{id}	onChange
+features/people/PeopleView.tsx	230	TextInput	"For example: build the slides"	onChange
+features/planner/Academics.tsx	44	button	{s.name} {chapters.length ? `${done}/${chapters.length}` : "0"}	onClick
+features/planner/Academics.tsx	67	button	{`${c.title}: ${STATUS_LABEL[c.status]}. Change status`}	onClick
+features/planner/Academics.tsx	77	button	{`Delete chapter ${c.title}`}	onClick
+features/planner/Academics.tsx	96	form	New subject setNewSubject(e.target.value)} />Add	onSubmit
+features/planner/Academics.tsx	98	TextInput	"Add a subject"	onChange
+features/planner/Academics.tsx	99	button	Add	submit
+features/planner/Academics.tsx	124	form	New chapter setTitle(e.target.value)} />Add{error ? {error} : null}	onSubmit
+features/planner/Academics.tsx	126	TextInput	"Add a chapter"	onChange
+features/planner/Academics.tsx	127	button	Add	submit
+features/planner/Academics.tsx	144	button	{adding ? "Close" : "Add exam"}	onClick
+features/planner/Academics.tsx	149	AddExam		onDone
+features/planner/Academics.tsx	212	form	{(id) => ( setSubjectId(e.target.value)}> {subjects.map((s) => {s.n	onSubmit
+features/planner/Academics.tsx	215	Select	{id}	onChange
+features/planner/Academics.tsx	220	TextInput	{id}	onChange
+features/planner/Academics.tsx	221	TextInput	"Unit test 2"	onChange
+features/planner/Academics.tsx	224	button	Add exam	submit
+features/planner/TaskList.tsx	100	button	{adding ? "Close" : "Add task"}	onClick
+features/planner/TaskList.tsx	105	AddTask		onDone
+features/planner/TaskList.tsx	106	div	"Show tasks"	review
+features/planner/TaskList.tsx	108	button	{f.label}{counts[f.key]}	onClick
+features/planner/TaskList.tsx	132	input	{`${r.done ? "Mark not done" : "Mark done"}: ${r.title}`}	onChange
+features/planner/TaskList.tsx	156	button	{`Delete ${r.title}`}	onClick
+features/planner/TaskList.tsx	215	form	{(id) => setTitle(e.target.value)} maxLength={160} required autoFocus />} {(id, d) 	onSubmit
+features/planner/TaskList.tsx	217	TextInput	{id}	onChange
+features/planner/TaskList.tsx	219	TextInput	{id}	onChange
+features/planner/TaskList.tsx	220	TextInput	{id}	onChange
+features/planner/TaskList.tsx	223	Select	{id}	onChange
+features/planner/TaskList.tsx	231	Select	{id}	onChange
+features/planner/TaskList.tsx	240	button	Add task	submit
+features/planner/WeekPanel.tsx	60	button	{adding ? "Close" : "Add time"}	onClick
+features/planner/WeekPanel.tsx	68	AddTime		onDone
+features/planner/WeekPanel.tsx	93	button	{`Delete ${e.type === "free" ? "free time" : e.label} at ${formatTime(e.start, tz)}`}	onClick
+features/planner/WeekPanel.tsx	130	button	{`Stop repeating ${name}, ${weekdaysText(r.weekdays)} ${r.start}`}	onClick
+features/planner/WeekPanel.tsx	188	form	{(id) => ( setType(e.target.value as typeof type)}> Free time for p	onSubmit
+features/planner/WeekPanel.tsx	191	Select	{id}	onChange
+features/planner/WeekPanel.tsx	197	TextInput	{id}	onChange
+features/planner/WeekPanel.tsx	198	TextInput	{id}	onChange
+features/planner/WeekPanel.tsx	199	TextInput	{id}	onChange
+features/planner/WeekPanel.tsx	203	TextInput	{id}	onChange
+features/planner/WeekPanel.tsx	206	input	setBlocking(e.target.checked)} />Block project work during this time	onChange
+features/planner/WeekPanel.tsx	213	input	setRepeat(e.target.checked)} />Repeat every week	onChange
+features/planner/WeekPanel.tsx	221	button	{n}	onClick
+features/planner/WeekPanel.tsx	231	button	Save	submit
+features/settings/SettingsView.tsx	99	form	{(id) => setName(e.target.value)} required />} {(id) => ( setClass	onChange onSubmit
+features/settings/SettingsView.tsx	100	TextInput	{id}	onChange
+features/settings/SettingsView.tsx	103	Select	{id}	onChange
+features/settings/SettingsView.tsx	110	TextInput	"Science"	onChange
+features/settings/SettingsView.tsx	111	TextInput	{id}	onChange
+features/settings/SettingsView.tsx	112	TextInput	{id}	onChange
+features/settings/SettingsView.tsx	120	span	{`${s.name} level`}	review
+features/settings/SettingsView.tsx	122	button	{`Level ${n}`}	onClick
+features/settings/SettingsView.tsx	135	button	{`Remove ${s.name}`}	onClick
+features/settings/SettingsView.tsx	143	TextInput	"Add a skill"	onChange onKeyDown
+features/settings/SettingsView.tsx	144	button	Add	onClick
+features/settings/SettingsView.tsx	147	div	"alert"	review
+features/settings/SettingsView.tsx	150	button	Save profile	submit
+features/settings/SettingsView.tsx	151	p	"status"	review
+features/settings/SettingsView.tsx	184	input	onChange(o.value)} />{o.label}	onChange
+features/settings/SettingsView.tsx	204	Segmented	save({ color })} /> save({ accessory })} /> save({ variant })} /> save({ size })} /> save(	onChange
+features/settings/SettingsView.tsx	205	Segmented	save({ color })} /> save({ accessory })} /> save({ variant })} /> save({ size })} /> save(	onChange
+features/settings/SettingsView.tsx	206	Segmented	save({ color })} /> save({ accessory })} /> save({ variant })} /> save({ size })} /> save(	onChange
+features/settings/SettingsView.tsx	207	Segmented	save({ color })} /> save({ accessory })} /> save({ variant })} /> save({ size })} /> save(	onChange
+features/settings/SettingsView.tsx	208	Segmented	save({ color })} /> save({ accessory })} /> save({ variant })} /> save({ size })} /> save(	onChange
+features/settings/SettingsView.tsx	209	Segmented	save({ color })} /> save({ accessory })} /> save({ variant })} /> save({ size })} /> save(	onChange
+features/settings/SettingsView.tsx	214	input	save({ voiceEnabled: e.target.checked })} /> Press and hold to talk 	onChange
+features/settings/SettingsView.tsx	220	QuietHours	save({ voiceEnabled: e.target.checked })} /> Press and hold to talk	onChange
+features/settings/SettingsView.tsx	222	button	Put BOPS back in the corner	onClick
+features/settings/SettingsView.tsx	225	button	{s.hidden ? "Show BOPS" : "Hide BOPS everywhere"}	onClick
+features/settings/SettingsView.tsx	243	input	onChange(e.target.checked ? { start, end } : undefined)} /> Quiet hours 	onChange
+features/settings/SettingsView.tsx	253	input	From { setStart(e.target.value); if (ok(e.target.value)) onChange({ start: e.	onChange
+features/settings/SettingsView.tsx	257	input	Until { setEnd(e.target.value); if (ok(e.target.value)) onChange({ start, end	onChange
+features/settings/SettingsView.tsx	279	input	update({ mode: m.value })} className="mt-1 size-4 accent-[var(--tn-text)]" /> 	onChange
+features/settings/SettingsView.tsx	292	input	{dayId}	onChange
+features/settings/SettingsView.tsx	296	input	{nightId}	onChange
+features/settings/SettingsView.tsx	300	p	"status"	review
+features/settings/SettingsView.tsx	362	button	Download a copy (JSON)	onClick
+features/settings/SettingsView.tsx	363	button	{isDemo ? "Reset demo data" : "Delete and start over"}	onClick
+features/settings/SettingsView.tsx	366	p	"status"	review
+features/settings/SettingsView.tsx	377	button	Cancel	onClick
+features/settings/SettingsView.tsx	378	button	{isDemo ? "Reset demo data" : "Delete everything"}	onClick
+features/teams/PreviewPanel.tsx	60	button	Clear what-if	onClick
+features/teams/PreviewPanel.tsx	95	button	Discard	onClick
+features/teams/PreviewPanel.tsx	114	input	{ setAck(false); setAway(e.target.checked ? [...away, id] : away.filter((x) => x !== id));	onChange
+features/teams/PreviewPanel.tsx	123	TextInput	Earlier deadline { setAck(false); setEarlier(e.target.value); }} className=	onChange
+features/teams/PreviewPanel.tsx	126	button	Back to real data	onClick
+features/teams/PreviewPanel.tsx	132	button	Save {formatDateTime(earlierIso, tz)}as the project deadline	onClick
+features/teams/PreviewPanel.tsx	179	button	Why	onClick
+features/teams/PreviewPanel.tsx	223	input	setAck(e.target.checked)} disabled={p.scenarioApplied || blocked} />I understand {p.result	onChange
+features/teams/PreviewPanel.tsx	228	button	Apply plan	onClick
+features/teams/TaskDialogs.tsx	83	Modal	{task ? "Edit task" : "Add task"}	onClose
+features/teams/TaskDialogs.tsx	90	button	Cancel	onClick
+features/teams/TaskDialogs.tsx	91	button	{task ? "Save task" : "Add task"}	onClick
+features/teams/TaskDialogs.tsx	96	TextInput	{id}	onChange
+features/teams/TaskDialogs.tsx	97	TextInput	{id}	onChange
+features/teams/TaskDialogs.tsx	98	TextInput	{id}	onChange
+features/teams/TaskDialogs.tsx	101	Select	{id}	onChange
+features/teams/TaskDialogs.tsx	110	Select	{id}	onChange
+features/teams/TaskDialogs.tsx	125	Select	"Skill"	onChange
+features/teams/TaskDialogs.tsx	131	Select	"Minimum level"	onChange
+features/teams/TaskDialogs.tsx	134	button	Remove	onClick
+features/teams/TaskDialogs.tsx	141	button	Add skill	onClick
+features/teams/TaskDialogs.tsx	154	input	setDeps(e.target.checked ? [...deps, t.id] : deps.filter((d) => d !== t.id))} />{t.title}	onChange
+features/teams/TaskDialogs.tsx	191	Modal	{`Assign "${task.title}"`}	onClose
+features/teams/TaskDialogs.tsx	197	button	{message?.tone === "warning" ? "Done" : "Cancel"}	onClick
+features/teams/TaskDialogs.tsx	198	button	Save assignment	onClick
+features/teams/TaskDialogs.tsx	205	Select	{id}	onChange
+features/teams/TaskDialogs.tsx	210	TextInput	{id}	onChange
+features/teams/TaskDialogs.tsx	217	button	{new Intl.DateTimeFormat("en-GB", { timeZone: tz, weekday: "short", hour: "2-digit", minut	onClick
+features/teams/TaskDialogs.tsx	226	input	setLocked(e.target.checked)} /> Lock this assignment Rebalancing w	onChange
+features/teams/TaskDialogs.tsx	251	Modal	"Invite a classmate"	onClose
+features/teams/TaskDialogs.tsx	257	button	Cancel	onClick
+features/teams/TaskDialogs.tsx	258	button	Send invitation	onClick
+features/teams/TaskDialogs.tsx	268	Select	{id}	onChange
+features/teams/TaskDialogs.tsx	273	TextInput	"For example: build the slides"	onChange
+features/teams/TeamDetailView.tsx	60	Link	{route("teams")}	href
+features/teams/TeamDetailView.tsx	88	Link	{route("teams")}	href
+features/teams/TeamDetailView.tsx	102	button	From a template	onClick
+features/teams/TeamDetailView.tsx	103	button	Add task	onClick
+features/teams/TeamDetailView.tsx	104	button	{previewOpen ? "Hide preview" : "Preview balance"}	onClick
+features/teams/TeamDetailView.tsx	113	PreviewPanel		onClose
+features/teams/TeamDetailView.tsx	134	button	Preview a rebalance	onClick
+features/teams/TeamDetailView.tsx	146	button	Start from a template	onClick
+features/teams/TeamDetailView.tsx	146	button	Add task	onClick
+features/teams/TeamDetailView.tsx	173	button	{comments.get(task.id) ? `${comments.get(task.id)} comment${comments.get(task.id) === 1 ? 	onClick
+features/teams/TeamDetailView.tsx	191	button	Assign	onClick
+features/teams/TeamDetailView.tsx	193	button	{task.lockedAssignment ? `Unlock ${task.title}` : `Lock ${task.title}`}	onClick
+features/teams/TeamDetailView.tsx	202	button	{`Edit ${task.title}`}	onClick
+features/teams/TeamDetailView.tsx	217	button	Invite	onClick
+features/teams/TeamDetailView.tsx	253	button	Cancel	onClick
+features/teams/TeamDetailView.tsx	278	TaskEditor		onClose
+features/teams/TeamDetailView.tsx	279	AssignDialog		onClose
+features/teams/TeamDetailView.tsx	280	TemplateDialog		onClose
+features/teams/TeamDetailView.tsx	281	InviteDialog		onClose
+features/teams/TeamsView.tsx	27	button	New team	onClick
+features/teams/TeamsView.tsx	36	TeamList		onCreate
+features/teams/TeamsView.tsx	37	CreateTeamDialog		onClose
+features/teams/TeamsView.tsx	52	button	Start a team	onClick
+features/teams/TeamsView.tsx	67	Link	{route("team", team.id)}	href
+features/teams/TeamsView.tsx	140	button	Accept and join	onClick
+features/teams/TeamsView.tsx	143	button	Decline	onClick
+features/teams/TeamsView.tsx	184	Modal	{created ? "Team created" : "Start a team"}	onClose
+features/teams/TeamsView.tsx	191	button	Close	onClick
+features/teams/TeamsView.tsx	192	Link	{route("team", created)}	onClick
+features/teams/TeamsView.tsx	196	button	Cancel	onClick
+features/teams/TeamsView.tsx	197	button	Create team	submit
+features/teams/TeamsView.tsx	205	form	"create-team"	onSubmit
+features/teams/TeamsView.tsx	206	TextInput	{id}	onChange
+features/teams/TeamsView.tsx	208	TextArea	{id}	onChange
+features/teams/TeamsView.tsx	210	TextInput	{id}	onChange
+features/teams/TemplateDialog.tsx	49	Modal	"Start from a template"	onClose
+features/teams/TemplateDialog.tsx	56	button	Cancel	onClick
+features/teams/TemplateDialog.tsx	57	button	Add {rows.filter((r) => r.include).length}tasks	onClick
+features/teams/TemplateDialog.tsx	63	div	"Template"	review
+features/teams/TemplateDialog.tsx	65	button	"radio"	onClick
+features/teams/TemplateDialog.tsx	78	input	{`Include ${r.title || "step"}`}	onChange
+features/teams/TemplateDialog.tsx	81	input	{`tpl-t-${i}`}	onChange
+features/teams/TemplateDialog.tsx	86	input	Minutes for {r.title} edit(i, { durationMinutes: Number(e.target.value) })} />min	onChange
+features/teams/TemplateDialog.tsx	91	select	No skill needed{r.skill && !nameOf(r.skill) ? {r.skill} (nobody has it yet) : null}{skills	onChange
+features/teams/TemplateDialog.tsx	99	select	{[1, 2, 3, 4, 5].map((n) => Level {n}+)}	onChange
+features/teams/WorkloadBars.tsx	30	div	{`${nameOf(m.memberId)}: ${m.assignedMinutes} of ${m.capacityMinutes} free minutes assigned${m.overloadMinutes ? `, ${m.overloadMinutes} minutes over` : ""}`}	review
+features/ui/forms.tsx	27	p	{errId}	review
+features/ui/forms.tsx	36	input		props
+features/ui/forms.tsx	40	select		props
+features/ui/forms.tsx	44	textarea		props
+features/ui/forms.tsx	63	dialog	{title}	onCancel onClick
+features/ui/forms.tsx	78	button	"Close"	onClick
+features/workspace/AppShell.tsx	68	Link	{collapsed ? item.label : undefined}	onClick
+features/workspace/AppShell.tsx	87	Link	{collapsed ? `${me.displayName} profile` : undefined}	onClick
+features/workspace/AppShell.tsx	114	Link	{routeFor(mode, "notifications")}	href
+features/workspace/AppShell.tsx	148	select	"Demo: view as another sample person"	onChange
+features/workspace/AppShell.tsx	198	a	"#main"	href
+features/workspace/AppShell.tsx	210	button	{collapsed ? "Expand sidebar" : "Collapse sidebar"}	onClick
+features/workspace/AppShell.tsx	252	button	Open menu	onClick
+features/workspace/AppShell.tsx	280	Link	{href}	href
+features/workspace/AppShell.tsx	296	dialog	"Menu"	onClick
+features/workspace/AppShell.tsx	305	button	Close menu	onClick
+features/workspace/AppShell.tsx	310	ProfileButton	Close menu {NAV_ITEMS.	onNavigate
+features/workspace/AppShell.tsx	316	NavLink		onNavigate
+features/workspace/AppShell.tsx	323	summary	Widget library	native
+features/workspace/AppShell.tsx	327	WidgetLibrary	Widget library	onAdded
+features/workspace/AppShell.tsx	332	NavLink	Close menu {NAV_ITEMS.	onNavigate
+features/workspace/QuickJump.tsx	102	button	Jump to Ctrl K	onClick
+features/workspace/QuickJump.tsx	107	button	Jump to	onClick
+features/workspace/QuickJump.tsx	114	button	New here? Take the tour	onClick
+features/workspace/QuickJump.tsx	115	button	"Hide the tour offer"	onClick
+features/workspace/QuickJump.tsx	119	dialog	"Jump to"	onClose
+features/workspace/QuickJump.tsx	123	input	"Planner, a team, messages…"	onChange onKeyDown
+features/workspace/QuickJump.tsx	142	ul	"qj-list"	review
+features/workspace/QuickJump.tsx	144	li	{`qj-${i}`}	onMouseEnter onClick
+features/workspace/QuickJump.tsx	153	button	Take the tour	onClick
+features/workspace/QuickJump.tsx	158	div	{`Tour: ${step.title}`}	review
+features/workspace/QuickJump.tsx	163	button	End tour	onClick
+features/workspace/QuickJump.tsx	165	button	Back	onClick
+features/workspace/QuickJump.tsx	167	button	Next	onClick
+features/workspace/QuickJump.tsx	169	button	Done	onClick
+features/workspace/TimelineList.tsx	29	Link	{href}	href
+features/workspace/WorkspaceGate.tsx	14	p	"status"	review
+features/workspace/WorkspaceGate.tsx	20	Link	"/onboarding"	href
+features/workspace/WorkspaceGate.tsx	21	Link	"/demo"	href
+features/workspace/WorkspaceRouter.tsx	25	Link	{route("home")}	href
+features/workspace/ui.tsx	84	Link	{href}	href

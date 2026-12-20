@@ -1,0 +1,6 @@
+PASS incomplete setup, duplicate hours, three what-if results, storage saved
+PASS preview isolation, partial acknowledgement, apply and reload
+PASS invalid duration and deadline, then add one valid task
+PASS all accessories, mocked listening, slide cancellation, thinking, response, minimise and restore
+PASS incomplete setup, duplicate hours, three what-if results, storage blocked
+No application errors or warnings

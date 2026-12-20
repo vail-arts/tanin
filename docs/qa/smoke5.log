@@ -1,0 +1,22 @@
+
+> tanin@0.1.0 smoke
+> node scripts/smoke-routes.mjs
+
+ok   200 /                                    65 ms
+ok   200 /onboarding                          7 ms
+ok   200 /demo                                19 ms
+ok   200 /demo/planner                        18 ms
+ok   200 /demo/teams                          18 ms
+ok   200 /demo/teams/team-physics             12 ms
+ok   200 /demo/classroom/class-11-sci-a       13 ms
+ok   200 /demo/calendar                       10 ms
+ok   200 /demo/people                         12 ms
+ok   200 /demo/opportunities                  13 ms
+ok   200 /demo/settings                       11 ms
+ok   200 /demo/notifications                  10 ms
+ok   200 /app                                 11 ms
+ok   200 /app/planner                         12 ms
+ok   200 /app/teams/anything                  8 ms
+ok   404 /does-not-exist                      9 ms
+
+16/16 routes passed

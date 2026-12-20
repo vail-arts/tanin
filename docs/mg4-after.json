@@ -1,0 +1,322 @@
+[
+  {
+    "members": 5,
+    "method": "manual",
+    "tasks": 10,
+    "unassigned": 0,
+    "violations": 12,
+    "overloadMin": 0,
+    "late": 0,
+    "skills": "1/5",
+    "spread": 34.07,
+    "peak": 85.19,
+    "medianMs": 0.022,
+    "timings": [
+      0.022,
+      0.022,
+      0.022,
+      0.026,
+      0.042
+    ]
+  },
+  {
+    "members": 5,
+    "method": "random",
+    "tasks": 10,
+    "unassigned": 0,
+    "violations": 10,
+    "overloadMin": 0,
+    "late": 0,
+    "skills": "1/5",
+    "spread": 17.59,
+    "peak": 54.17,
+    "medianMs": 0.02,
+    "timings": [
+      0.019,
+      0.019,
+      0.02,
+      0.02,
+      0.033
+    ]
+  },
+  {
+    "members": 5,
+    "method": "roundRobin",
+    "tasks": 10,
+    "unassigned": 0,
+    "violations": 9,
+    "overloadMin": 0,
+    "late": 0,
+    "skills": "0/5",
+    "spread": 15.19,
+    "peak": 54.17,
+    "medianMs": 0.15,
+    "timings": [
+      0.113,
+      0.127,
+      0.15,
+      0.156,
+      0.176
+    ]
+  },
+  {
+    "members": 5,
+    "method": "tanin",
+    "tasks": 10,
+    "unassigned": 4,
+    "violations": 0,
+    "overloadMin": 0,
+    "late": 0,
+    "skills": "1/5",
+    "spread": 2.59,
+    "peak": 14.81,
+    "medianMs": 2.75,
+    "timings": [
+      2.556,
+      2.593,
+      2.75,
+      2.824,
+      6.3
+    ]
+  },
+  {
+    "members": 10,
+    "method": "manual",
+    "tasks": 20,
+    "unassigned": 0,
+    "violations": 38,
+    "overloadMin": 720,
+    "late": 9,
+    "skills": "4/15",
+    "spread": 65.71,
+    "peak": 209.09,
+    "medianMs": 0.054,
+    "timings": [
+      0.033,
+      0.039,
+      0.054,
+      0.06,
+      0.083
+    ]
+  },
+  {
+    "members": 10,
+    "method": "random",
+    "tasks": 20,
+    "unassigned": 0,
+    "violations": 30,
+    "overloadMin": 105,
+    "late": 5,
+    "skills": "4/15",
+    "spread": 12.06,
+    "peak": 36.36,
+    "medianMs": 0.034,
+    "timings": [
+      0.031,
+      0.032,
+      0.034,
+      0.034,
+      0.034
+    ]
+  },
+  {
+    "members": 10,
+    "method": "roundRobin",
+    "tasks": 20,
+    "unassigned": 0,
+    "violations": 27,
+    "overloadMin": 120,
+    "late": 4,
+    "skills": "4/15",
+    "spread": 5.97,
+    "peak": 29.55,
+    "medianMs": 0.17,
+    "timings": [
+      0.134,
+      0.156,
+      0.17,
+      0.179,
+      0.23
+    ]
+  },
+  {
+    "members": 10,
+    "method": "tanin",
+    "tasks": 20,
+    "unassigned": 16,
+    "violations": 0,
+    "overloadMin": 0,
+    "late": 0,
+    "skills": "1/15",
+    "spread": 6.02,
+    "peak": 15.91,
+    "medianMs": 4.025,
+    "timings": [
+      3.518,
+      3.999,
+      4.025,
+      4.266,
+      4.726
+    ]
+  },
+  {
+    "members": 30,
+    "method": "manual",
+    "tasks": 60,
+    "unassigned": 0,
+    "violations": 105,
+    "overloadMin": 4005,
+    "late": 23,
+    "skills": "10/38",
+    "spread": 122.14,
+    "peak": 680.43,
+    "medianMs": 0.117,
+    "timings": [
+      0.095,
+      0.099,
+      0.117,
+      0.123,
+      0.161
+    ]
+  },
+  {
+    "members": 30,
+    "method": "random",
+    "tasks": 60,
+    "unassigned": 0,
+    "violations": 80,
+    "overloadMin": 0,
+    "late": 8,
+    "skills": "3/38",
+    "spread": 20.86,
+    "peak": 77.78,
+    "medianMs": 0.092,
+    "timings": [
+      0.092,
+      0.092,
+      0.092,
+      0.095,
+      0.144
+    ]
+  },
+  {
+    "members": 30,
+    "method": "roundRobin",
+    "tasks": 60,
+    "unassigned": 0,
+    "violations": 71,
+    "overloadMin": 0,
+    "late": 6,
+    "skills": "1/38",
+    "spread": 9.19,
+    "peak": 50,
+    "medianMs": 0.456,
+    "timings": [
+      0.45,
+      0.454,
+      0.456,
+      0.475,
+      0.582
+    ]
+  },
+  {
+    "members": 30,
+    "method": "tanin",
+    "tasks": 60,
+    "unassigned": 11,
+    "violations": 0,
+    "overloadMin": 0,
+    "late": 0,
+    "skills": "28/38",
+    "spread": 13.48,
+    "peak": 60.42,
+    "medianMs": 36.203,
+    "timings": [
+      31.82,
+      36.038,
+      36.203,
+      39.419,
+      43.352
+    ]
+  },
+  {
+    "members": 100,
+    "method": "manual",
+    "tasks": 200,
+    "unassigned": 0,
+    "violations": 459,
+    "overloadMin": 14340,
+    "late": 154,
+    "skills": "26/135",
+    "spread": 236.43,
+    "peak": 2376.19,
+    "medianMs": 0.264,
+    "timings": [
+      0.257,
+      0.26,
+      0.264,
+      0.266,
+      0.32
+    ]
+  },
+  {
+    "members": 100,
+    "method": "random",
+    "tasks": 200,
+    "unassigned": 0,
+    "violations": 269,
+    "overloadMin": 135,
+    "late": 19,
+    "skills": "19/135",
+    "spread": 21.94,
+    "peak": 135,
+    "medianMs": 0.328,
+    "timings": [
+      0.263,
+      0.3,
+      0.328,
+      0.342,
+      0.35
+    ]
+  },
+  {
+    "members": 100,
+    "method": "roundRobin",
+    "tasks": 200,
+    "unassigned": 0,
+    "violations": 240,
+    "overloadMin": 75,
+    "late": 15,
+    "skills": "18/135",
+    "spread": 19.08,
+    "peak": 183.33,
+    "medianMs": 1.428,
+    "timings": [
+      1.353,
+      1.376,
+      1.428,
+      1.604,
+      2.257
+    ]
+  },
+  {
+    "members": 100,
+    "method": "tanin",
+    "tasks": 200,
+    "unassigned": 14,
+    "violations": 0,
+    "overloadMin": 0,
+    "late": 0,
+    "skills": "125/135",
+    "spread": 12.32,
+    "peak": 50,
+    "medianMs": 255.459,
+    "timings": [
+      239.138,
+      243.782,
+      255.459,
+      273.308,
+      308.6
+    ]
+  }
+]

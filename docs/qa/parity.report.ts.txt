@@ -1,0 +1,14 @@
+import { it, expect } from "vitest";
+import { calculatePlan } from "@/core/workload";
+import { calculatePlan as before } from "../../original/tanin/core/workload";
+import { REALISTIC_CASES, STRESS_CASE, synthesize } from "../tests/helpers/synthetic";
+for(const c of [...REALISTIC_CASES,STRESS_CASE,...[5,10,30,100].map(members=>({members,days:5,tasks:2*members,seed:4700+members}))]){
+  it("unchanged allocation for seed "+c.seed,()=>{
+    const req=synthesize(c);
+    const old=before(req), updated=calculatePlan(req);
+    if(!old.ok||!updated.ok) throw Error("invalid request");
+    expect(updated.value.assignments).toEqual(old.value.assignments);
+    expect(updated.value.unassigned).toEqual(old.value.unassigned);
+    expect(updated.value.metrics).toEqual(old.value.metrics);
+  });
+}

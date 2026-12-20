@@ -1,0 +1,54 @@
+
+> tanin@0.1.0 e2e:flows
+> node tests/e2e/flows.mjs
+
+PASS Opening offers Get started for a first visit
+PASS Onboarding requires a subject
+PASS Onboarding asks for free time instead of assuming it
+PASS Review lists the answers
+PASS BOPS introduces itself by name
+PASS BOPS answers from the new workspace
+PASS Desk opens in the local workspace
+PASS Local mode is labelled
+PASS BOPS is docked on the desk
+PASS BOPS customisation was saved (glasses)
+PASS Chapter from onboarding is tracked
+PASS Local mode explains there is no class list
+PASS Returning visitor sees Open your workspace
+PASS Onboarding recognises a returning visitor
+PASS BOPS intro answer is still visible 1.5 s later
+PASS Team chat posts a message
+PASS Demo chat says nothing is delivered
+PASS Task comment is posted
+PASS Ideas can be shared and voted on
+PASS Shared notes show who edited last
+PASS Unread direct message shows on Messages
+PASS Direct thread opens with its history
+PASS Opening the thread clears the unread badge
+PASS Non-members cannot open the team space
+PASS Pixel transition draws a responsive grid (442 cells)
+PASS Form appears after the transition
+PASS Planner adds a task without a date
+PASS Completing moves it to Done
+PASS Deleting removes it
+PASS Chapter status cycles
+PASS Student-added exam is tentative
+PASS Calendar week view renders seven days
+PASS Personal event appears on the selected day
+PASS Arrow keys move the selected day
+PASS Team is created with the student as owner
+PASS New team page opens
+PASS Coverflow moves with the keyboard
+PASS End jumps to the last card
+PASS Invite dialog opens from a profile
+PASS Invitation is sent
+PASS Recipient sees the invitation with its expiry
+PASS Accepting joins the team
+PASS Teacher confirms a student-submitted date
+PASS Student post shows as not confirmed
+PASS Non-https links are refused
+PASS Saved opportunity is marked as added by you
+PASS BOPS starts a real timer (1 running)
+PASS BOPS can be hidden
+PASS BOPS can be shown again
+No console or page errors

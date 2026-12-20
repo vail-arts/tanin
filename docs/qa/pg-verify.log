@@ -1,0 +1,100 @@
+
+> tanin@0.1.0 db:verify
+> bash scripts/verify-migration.sh
+
+Migration applied.
+PASS anon cannot read teams
+PASS anon cannot call create_team
+PASS teams cannot be inserted directly
+PASS creator becomes owner
+PASS outsider sees no teams
+PASS outsider cannot read classmates' profiles
+PASS classmate can read shared profile
+PASS invitation expires exactly 12 hours after creation
+PASS duplicate pending invitation is refused
+PASS recipient gets one in-app notification
+PASS someone else cannot accept the invitation
+PASS invitee cannot see the team before accepting
+PASS recipient accepts
+PASS accepting twice is idempotent
+PASS exactly one membership after double accept
+PASS an accepted invitation cannot be declined
+PASS expired invitation cannot be accepted
+PASS no membership from an expired invitation
+PASS a plain member cannot invite
+PASS expired invitation can be re-sent as a new one
+PASS teammate cannot read private commitments
+PASS teammate gets the bare busy interval
+PASS non-member gets no busy intervals
+PASS busy intervals carry no label column
+PASS owner adds tasks
+PASS member cannot add tasks
+PASS member cannot apply a plan
+PASS stale revision is refused
+PASS partial plan needs acknowledgement
+PASS plan cannot assign a non-member
+PASS double booking is refused
+PASS refused plan wrote nothing
+PASS valid plan applies and bumps the revision
+PASS members see the applied plan
+PASS members are notified once
+PASS assignments cannot be written directly
+PASS recipient can mark notifications read
+PASS recipient cannot rewrite a notification
+PASS others cannot read someone's notifications
+PASS student post is marked student submitted
+PASS student cannot confirm
+PASS teacher confirms
+PASS announcement is teacher confirmed
+PASS outsider cannot read the classroom
+PASS outsider cannot post
+PASS student adds own subject
+PASS cannot write into someone else's data
+PASS student cannot self-confirm an exam date
+PASS non-https opportunity links are refused
+PASS student saves a weekly free-time routine
+PASS cannot write someone else's routine
+PASS routines are private to their owner
+PASS teammates get the expanded weekly windows (2 days x 2 weeks)
+PASS routines keep repeating beyond a month
+PASS non-members get no routine windows
+PASS member posts in team chat
+PASS other members read team chat
+PASS non-members cannot read team chat
+PASS teachers do not read team chats
+PASS non-members cannot post in team chat
+PASS nobody posts as someone else
+PASS an update by someone else runs but matches no rows
+PASS others cannot edit a message
+PASS author edits their message
+PASS the edit is stamped
+PASS post time cannot be changed
+PASS history cannot be deleted, only cleared
+PASS author removes a message by clearing it
+PASS member comments on a task
+PASS assignee is notified of the comment
+PASS the commenter is not notified
+PASS outsiders cannot comment
+PASS classmates can open a direct thread
+PASS cannot open a thread with someone who shares no team or class
+PASS cannot open a thread for two other people
+PASS participant sends a direct message
+PASS the other participant reads it
+PASS the recipient is notified
+PASS a third person cannot read the thread
+PASS teachers cannot read students' direct messages
+PASS a third person cannot write in the thread
+PASS participant marks their side read
+PASS participant cannot mark the other side read
+PASS member adds a shared note
+PASS another member edits a shared note
+PASS editor and original author are recorded
+PASS non-members cannot read shared notes
+PASS member shares an idea
+PASS member votes
+PASS cannot vote for someone else
+PASS non-members cannot vote
+PASS a plain member cannot adopt an idea
+PASS the owner adopts an idea
+PASS the owner can reword an idea
+SQL checks: 94 passed, 0 failed

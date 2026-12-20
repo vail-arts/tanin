@@ -1,0 +1,12 @@
+
+> tanin@0.1.0 e2e:sweep
+> node tests/e2e/browser-sweep.mjs
+
+light 360 25 checks so far 0 issues
+light 390 50 checks so far 0 issues
+light 768 75 checks so far 0 issues
+light 1280 100 checks so far 0 issues
+light 1440 125 checks so far 0 issues
+light 1920 150 checks so far 0 issues
+light 2560 175 checks so far 0 issues
+no console errors, no overflow, theme applied on every page

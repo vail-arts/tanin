@@ -1,0 +1,40 @@
+
+> tanin@0.1.0 e2e:interactions
+> node tests/e2e/interactions.mjs
+
+PASS Try demo opens the workspace without login
+PASS Home shows real seeded data
+PASS Active nav marker is drawn on first load ({"o":"1","dy":0,"dh":0})
+PASS Skip link is the first tab stop
+PASS Due-task notification was generated on load
+PASS Mark as read persists after reload
+PASS Unread badge cleared
+PASS Notification deep link opens the classroom announcement
+PASS Unconfirmed announcement is labelled
+PASS Sidebar collapse persists
+PASS Theme switch plays the pixel wipe
+PASS Dark theme applies within 0.7 s
+PASS Wipe overlay is removed afterwards
+PASS Theme is set before first paint on reload (no flash) (data-theme at commit: dark)
+PASS Reset asks for confirmation
+PASS Cancel has focus in the dialog
+PASS Escape closes the dialog
+PASS Reset reports success
+PASS Reset restored the unread notifications
+PASS Planner Completed filter shows done task
+PASS People search filters by skill (Kabir,Nisha)
+PASS Unknown team shows a not-found state
+PASS Library drag shows a drop slot on the desk
+PASS Library drag places the widget where it was dropped (w-timer,w-today,w-deadline,w-team,w-notes)
+PASS Library lists the placed widget under On your desk
+PASS Dragging a widget handle reorders the desk (w-notes,w-timer,w-today,w-deadline,w-team)
+PASS Corner resize changes width and height together and persists
+PASS Drawer stays closed on desktop
+PASS Taking a widget off from the library removes it
+PASS Mobile drawer opens
+PASS Escape closes the drawer
+PASS Drawer link navigates and closes
+PASS Reduced motion removes transitions (1e-05s)
+PASS Demo still works when browser storage is blocked
+PASS Blocked storage is disclosed
+No console or page errors

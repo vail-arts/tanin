@@ -1,0 +1,35 @@
+{
+  "chromium": "156.0.8078.79",
+  "samples": [
+    {
+      "layouts": 59,
+      "layoutMs": 3.23,
+      "scriptMs": 105.45,
+      "responseMs": 398
+    },
+    {
+      "layouts": 60,
+      "layoutMs": 3.91,
+      "scriptMs": 70.34,
+      "responseMs": 394
+    },
+    {
+      "layouts": 60,
+      "layoutMs": 3.58,
+      "scriptMs": 53.17,
+      "responseMs": 392
+    },
+    {
+      "layouts": 60,
+      "layoutMs": 4.3,
+      "scriptMs": 58.45,
+      "responseMs": 393
+    },
+    {
+      "layouts": 60,
+      "layoutMs": 3.25,
+      "scriptMs": 54.05,
+      "responseMs": 398
+    }
+  ]
+}

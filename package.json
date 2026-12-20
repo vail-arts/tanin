@@ -1,0 +1,43 @@
+{
+  "name": "tanin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "TANIN by TANENT - student workspace and team workload balancer (MG4)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "baseline": "vitest run --config vitest.baseline.config.mts",
+    "smoke": "node scripts/smoke-routes.mjs",
+    "e2e:sweep": "node tests/e2e/browser-sweep.mjs",
+    "e2e:interactions": "node tests/e2e/interactions.mjs",
+    "check": "npm run typecheck && npm test && npm run build",
+    "e2e:flows": "node tests/e2e/flows.mjs",
+    "db:verify": "bash scripts/verify-migration.sh"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
+    "geist": "^1.10.0",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "jsdom": "^31.3.0",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

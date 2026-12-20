@@ -1,0 +1,13 @@
+
+> tanin@0.1.0 baseline
+> vitest run --config vitest.baseline.config.mts parity
+
+
+ RUN  v5.1.2 /workspace/tanin
+
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  17:12:22
+   Duration  10.36s (tests 96%, transform 3%, import 2%)
+

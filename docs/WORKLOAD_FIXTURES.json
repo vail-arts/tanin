@@ -1,0 +1,328 @@
+{
+  "description": "Fixed-time synthetic TypeScript test fixtures. Expected properties are specification predictions, not executed test results.",
+  "fixtures": [
+    {
+      "id": "greedy_counterexample",
+      "request": {
+        "projectId": "fixture-project",
+        "revision": 1,
+        "projectDueAt": "2026-12-19T07:30:00Z",
+        "horizon": {
+          "start": "2026-12-19T03:30:00Z",
+          "end": "2026-12-19T07:30:00Z"
+        },
+        "members": [
+          {
+            "id": "a",
+            "role": "member",
+            "skills": [
+              {
+                "id": "frontend",
+                "name": "frontend",
+                "level": 5
+              }
+            ],
+            "availableWindows": [
+              {
+                "start": "2026-12-19T03:30:00Z",
+                "end": "2026-12-19T05:30:00Z"
+              }
+            ],
+            "blockedWindows": []
+          },
+          {
+            "id": "b",
+            "role": "member",
+            "skills": [
+              {
+                "id": "frontend",
+                "name": "frontend",
+                "level": 4
+              },
+              {
+                "id": "backend",
+                "name": "backend",
+                "level": 5
+              }
+            ],
+            "availableWindows": [
+              {
+                "start": "2026-12-19T03:30:00Z",
+                "end": "2026-12-19T07:30:00Z"
+              }
+            ],
+            "blockedWindows": []
+          },
+          {
+            "id": "c",
+            "role": "member",
+            "skills": [
+              {
+                "id": "presentation",
+                "name": "presentation",
+                "level": 5
+              }
+            ],
+            "availableWindows": [
+              {
+                "start": "2026-12-19T05:30:00Z",
+                "end": "2026-12-19T07:30:00Z"
+              }
+            ],
+            "blockedWindows": []
+          }
+        ],
+        "tasks": [
+          {
+            "id": "t1",
+            "projectId": "fixture-project",
+            "title": "Frontend",
+            "durationMinutes": 120,
+            "dueAt": "2026-12-19T05:30:00Z",
+            "priority": 2,
+            "requiredSkills": [
+              {
+                "skillId": "frontend",
+                "minimum": 3
+              }
+            ],
+            "dependencyIds": [],
+            "status": "todo"
+          },
+          {
+            "id": "t2",
+            "projectId": "fixture-project",
+            "title": "Backend",
+            "durationMinutes": 120,
+            "dueAt": "2026-12-19T05:30:00Z",
+            "priority": 2,
+            "requiredSkills": [
+              {
+                "skillId": "backend",
+                "minimum": 4
+              }
+            ],
+            "dependencyIds": [],
+            "status": "todo"
+          },
+          {
+            "id": "t3",
+            "projectId": "fixture-project",
+            "title": "Presentation",
+            "durationMinutes": 60,
+            "dueAt": "2026-12-19T07:30:00Z",
+            "priority": 2,
+            "requiredSkills": [
+              {
+                "skillId": "presentation",
+                "minimum": 3
+              }
+            ],
+            "dependencyIds": [
+              "t2"
+            ],
+            "status": "todo"
+          }
+        ]
+      },
+      "expected": {
+        "greedyAssignedTaskIds": [
+          "t1"
+        ],
+        "greedyT1Member": "b",
+        "greedyUnassignedTaskIds": [
+          "t2",
+          "t3"
+        ],
+        "optionalImprovementFeasibleAssignment": {
+          "t1": "a",
+          "t2": "b",
+          "t3": "c"
+        }
+      }
+    },
+    {
+      "id": "no_capacity",
+      "request": {
+        "projectId": "fixture-project",
+        "revision": 1,
+        "projectDueAt": "2026-12-19T07:30:00Z",
+        "horizon": {
+          "start": "2026-12-19T03:30:00Z",
+          "end": "2026-12-19T07:30:00Z"
+        },
+        "members": [
+          {
+            "id": "a",
+            "role": "member",
+            "skills": [
+              {
+                "id": "frontend",
+                "name": "frontend",
+                "level": 4
+              }
+            ],
+            "availableWindows": [],
+            "blockedWindows": []
+          },
+          {
+            "id": "b",
+            "role": "member",
+            "skills": [
+              {
+                "id": "research",
+                "name": "research",
+                "level": 5
+              }
+            ],
+            "availableWindows": [
+              {
+                "start": "2026-12-19T03:30:00Z",
+                "end": "2026-12-19T07:30:00Z"
+              }
+            ],
+            "blockedWindows": []
+          }
+        ],
+        "tasks": [
+          {
+            "id": "t1",
+            "projectId": "fixture-project",
+            "title": "Unavailable specialist",
+            "durationMinutes": 60,
+            "dueAt": "2026-12-19T07:30:00Z",
+            "priority": 2,
+            "requiredSkills": [
+              {
+                "skillId": "frontend",
+                "minimum": 4
+              }
+            ],
+            "dependencyIds": [],
+            "status": "todo"
+          }
+        ]
+      },
+      "expected": {
+        "unassignedTaskIds": [
+          "t1"
+        ],
+        "memberAUtilisationPercent": null,
+        "noHardConstraintViolations": true
+      }
+    },
+    {
+      "id": "capacity_proportional",
+      "request": {
+        "projectId": "fixture-project",
+        "revision": 1,
+        "projectDueAt": "2026-12-19T07:30:00Z",
+        "horizon": {
+          "start": "2026-12-19T03:30:00Z",
+          "end": "2026-12-19T07:30:00Z"
+        },
+        "members": [
+          {
+            "id": "a",
+            "role": "member",
+            "skills": [
+              {
+                "id": "research",
+                "name": "research",
+                "level": 5
+              }
+            ],
+            "availableWindows": [
+              {
+                "start": "2026-12-19T03:30:00Z",
+                "end": "2026-12-19T05:30:00Z"
+              }
+            ],
+            "blockedWindows": []
+          },
+          {
+            "id": "b",
+            "role": "member",
+            "skills": [
+              {
+                "id": "research",
+                "name": "research",
+                "level": 5
+              }
+            ],
+            "availableWindows": [
+              {
+                "start": "2026-12-19T03:30:00Z",
+                "end": "2026-12-19T07:30:00Z"
+              }
+            ],
+            "blockedWindows": []
+          }
+        ],
+        "tasks": [
+          {
+            "id": "t1",
+            "projectId": "fixture-project",
+            "title": "Research 1",
+            "durationMinutes": 60,
+            "dueAt": "2026-12-19T07:30:00Z",
+            "priority": 2,
+            "requiredSkills": [
+              {
+                "skillId": "research",
+                "minimum": 3
+              }
+            ],
+            "dependencyIds": [],
+            "status": "todo"
+          },
+          {
+            "id": "t2",
+            "projectId": "fixture-project",
+            "title": "Research 2",
+            "durationMinutes": 60,
+            "dueAt": "2026-12-19T07:30:00Z",
+            "priority": 2,
+            "requiredSkills": [
+              {
+                "skillId": "research",
+                "minimum": 3
+              }
+            ],
+            "dependencyIds": [],
+            "status": "todo"
+          },
+          {
+            "id": "t3",
+            "projectId": "fixture-project",
+            "title": "Research 3",
+            "durationMinutes": 60,
+            "dueAt": "2026-12-19T07:30:00Z",
+            "priority": 2,
+            "requiredSkills": [
+              {
+                "skillId": "research",
+                "minimum": 3
+              }
+            ],
+            "dependencyIds": [],
+            "status": "todo"
+          }
+        ]
+      },
+      "expected": {
+        "allTasksFeasible": true,
+        "totalAssignedMinutes": 180,
+        "totalCapacityMinutes": 360,
+        "noHardConstraintViolations": true,
+        "note": "Predicted deterministic result with initial formula and earliest slots; confirm by executing implementation tests.",
+        "greedyAssignment": {
+          "t1": "b",
+          "t2": "a",
+          "t3": "b"
+        }
+      }
+    }
+  ],
+  "productName": "TANIN"
+}

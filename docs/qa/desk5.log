@@ -1,0 +1,12 @@
+PASS 1440 pointer adjacent move and cancel
+PASS 1440 move to end
+PASS 1440 keyboard, menu and pinning
+PASS 1440 cancel resize, snap, reload, auto-height, collapse, expand
+PASS 1440 add, invalid timer values, remove, reset
+PASS 768 pointer adjacent move and cancel
+PASS 768 keyboard, menu and pinning
+PASS 768 cancel resize, snap, reload, auto-height, collapse, expand
+PASS 768 add, invalid timer values, remove, reset
+PASS 390 touch adjacent move and cancel
+PASS 390 cancel resize, snap, reload, auto-height, collapse, expand
+PASS 390 add, invalid timer values, remove, reset
